@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — CivicBridge</title>
+  <meta
+    name="description"
+    content="Sign in to CivicBridge to report community reconstruction needs and collaborate with local helpers and organizations."
+  />
+
+  <!-- Bootstrap 5.3 CSS & Bootstrap Icons -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --civic-primary: #0f766e;
+      --civic-primary-dark: #115e59;
+      --civic-primary-soft: #ccfbf1;
+      --civic-primary-tint: #f0fdfa;
+      --civic-ink: #0f172a;
+      --civic-muted: #475569;
+      --civic-border: #e2e8f0;
+      --civic-bg: #f8fafc;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--civic-ink);
+      background: radial-gradient(circle at top right, #ccfbf1 0%, #f0fdfa 38%, #f8fafc 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .navbar-civic {
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--civic-border);
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--civic-primary), #14b8a6);
+      color: #ffffff;
+      font-size: 1.15rem;
+    }
+
+    .btn-civic {
+      background-color: var(--civic-primary);
+      border-color: var(--civic-primary);
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    .btn-civic:hover,
+    .btn-civic:focus {
+      background-color: var(--civic-primary-dark);
+      border-color: var(--civic-primary-dark);
+      color: #ffffff;
+    }
+
+    .btn-outline-civic {
+      color: var(--civic-primary);
+      border-color: var(--civic-primary);
+      font-weight: 500;
+    }
+
+    .btn-outline-civic:hover,
+    .btn-outline-civic:focus {
+      background-color: var(--civic-primary);
+      border-color: var(--civic-primary);
+      color: #ffffff;
+    }
+
+    .login-card {
+      border: 1px solid var(--civic-border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+    }
+
+    .login-aside {
+      background: linear-gradient(160deg, #0f766e 0%, #115e59 60%, #0f172a 100%);
+      color: #ffffff;
+    }
+
+    .required-star {
+      color: #dc2626;
+      margin-left: 2px;
+    }
+
+    .rule-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      color: var(--civic-muted);
+      transition: color 0.15s ease;
+    }
+
+    .rule-item.rule-pass {
+      color: #15803d;
+      font-weight: 500;
+    }
+
+    .rule-item.rule-fail {
+      color: #dc2626;
+      font-weight: 500;
+    }
+
+    .checklist-box {
+      background-color: #f8fafc;
+      border: 1px solid var(--civic-border);
+      border-radius: 12px;
+    }
+
+    .form-control:focus {
+      border-color: #14b8a6;
+      box-shadow: 0 0 0 0.2rem rgba(15, 118, 110, 0.18);
+    }
+
+    .form-control.is-invalid:focus {
+      border-color: #dc3545;
+      box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.2);
+    }
+
+    .form-control.is-valid:focus {
+      border-color: #198754;
+      box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.2);
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <nav class="navbar navbar-expand-lg navbar-civic">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-dark" href="index.html">
+        <span class="brand-mark"><i class="bi bi-people-fill"></i></span>
+        <span>CivicBridge</span>
+      </a>
+      <a href="index.html" class="btn btn-outline-civic btn-sm px-3">
+        <i class="bi bi-arrow-left me-1"></i>Back to Platform
+      </a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="flex-grow-1 d-flex align-items-center py-5">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-xl-9 col-lg-10">
+          <div class="card login-card bg-white">
+            <div class="row g-0">
+              <!-- Left Info Panel -->
+              <div class="col-md-5 login-aside p-4 p-lg-5 d-flex flex-column justify-content-between">
+                <div>
+                  <span class="badge rounded-pill bg-white text-dark px-3 py-2 mb-3">
+                    <i class="bi bi-shield-lock-fill text-success me-1"></i>Secure Sign In
+                  </span>
+                  <h1 class="h3 fw-bold mb-3">Welcome Back to CivicBridge</h1>
+                  <p class="small text-white-50 mb-4">
+                    Sign in to report village or city reconstruction needs, coordinate road and
+                    water pipeline repairs, or pledge support as a volunteer or partner organization.
+                  </p>
+                  <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+                    <li class="d-flex align-items-start gap-2">
+                      <i class="bi bi-check-circle-fill text-info mt-1"></i>
+                      <span>Track active village &amp; city infrastructure projects</span>
+                    </li>
+                    <li class="d-flex align-items-start gap-2">
+                      <i class="bi bi-check-circle-fill text-info mt-1"></i>
+                      <span>Connect directly with engineers, NGOs &amp; volunteers</span>
+                    </li>
+                    <li class="d-flex align-items-start gap-2">
+                      <i class="bi bi-check-circle-fill text-info mt-1"></i>
+                      <span>Strong password protection enforced client-side</span>
+                    </li>
+                  </ul>
+                </div>
+                <div class="pt-4 mt-4 border-top border-white border-opacity-25 small text-white-50">
+                  Community-powered development &amp; civic action.
+                </div>
+              </div>
+
+              <!-- Right Sign In Form -->
+              <div class="col-md-7 p-4 p-lg-5">
+                <div class="mb-4">
+                  <h2 class="h4 fw-bold mb-1">Sign In to Your Account</h2>
+                  <p class="small text-secondary mb-0">
+                    Enter your email address and a strong password meeting all security rules.
+                  </p>
+                </div>
+
+                <!-- Existing Session Notice -->
+                <div id="existingSessionBanner" class="alert alert-info d-none mb-3" role="status">
+                  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <div class="small">
+                      <strong>Signed in as:</strong> <span id="existingSessionEmail"></span>
+                    </div>
+                    <div class="d-flex gap-2">
+                      <a href="index.html" class="btn btn-civic btn-sm">Open Platform</a>
+                      <button type="button" id="bannerSignOutBtn" class="btn btn-outline-secondary btn-sm">
+                        Sign Out
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Validation Error Summary -->
+                <div
+                  id="loginValidationSummary"
+                  class="alert alert-danger d-none"
+                  role="alert"
+                  aria-live="polite"
+                ></div>
+
+                <!-- Sign In Success State -->
+                <div id="loginSuccessBox" class="alert alert-success d-none p-4 rounded-3" role="status">
+                  <div class="d-flex align-items-start gap-3">
+                    <i class="bi bi-patch-check-fill fs-3 text-success"></i>
+                    <div>
+                      <h3 class="h5 fw-bold mb-1">Sign In Successful!</h3>
+                      <p class="small mb-3" id="loginSuccessMessage"></p>
+                      <div class="d-flex flex-wrap gap-2">
+                        <a href="index.html" class="btn btn-civic btn-sm px-3">
+                          <i class="bi bi-box-arrow-up-right me-1"></i>Go to CivicBridge Platform
+                        </a>
+                        <button type="button" id="signOutResetBtn" class="btn btn-outline-secondary btn-sm">
+                          Sign Out / Test Again
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <form id="loginForm" novalidate>
+                  <!-- Email Address -->
+                  <div class="mb-3">
+                    <label for="loginEmail" class="form-label fw-semibold">
+                      Email Address<span class="required-star">*</span>
+                    </label>
+                    <input
+                      type="email"
+                      class="form-control"
+                      id="loginEmail"
+                      placeholder="e.g., volunteer@civicbridge.org"
+                      autocomplete="email"
+                      required
+                    />
+                    <div class="invalid-feedback" id="loginEmailError">
+                      Please enter a valid email address.
+                    </div>
+                    <div class="valid-feedback">Valid email address.</div>
+                  </div>
+
+                  <!-- Password -->
+                  <div class="mb-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <label for="loginPassword" class="form-label fw-semibold">
+                        Password<span class="required-star">*</span>
+                      </label>
+                      <span class="small fw-semibold text-muted" id="passwordStrengthLabel">
+                        Not entered
+                      </span>
+                    </div>
+                    <div class="input-group has-validation">
+                      <input
+                        type="password"
+                        class="form-control"
+                        id="loginPassword"
+                        placeholder="Enter password"
+                        autocomplete="current-password"
+                        required
+                      />
+                      <button
+                        type="button"
+                        class="btn btn-outline-secondary"
+                        id="togglePasswordBtn"
+                        aria-label="Show password"
+                      >
+                        <i class="bi bi-eye" id="togglePasswordIcon"></i>
+                      </button>
+                      <div class="invalid-feedback" id="loginPasswordError">
+                        Password does not meet all security requirements.
+                      </div>
+                    </div>
+
+                    <!-- Strength Progress Bar -->
+                    <div class="progress mt-2" style="height: 6px;">
+                      <div
+                        id="passwordStrengthBar"
+                        class="progress-bar bg-danger"
+                        role="progressbar"
+                        style="width: 0%;"
+                        aria-valuenow="0"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                      ></div>
+                    </div>
+                  </div>
+
+                  <!-- Live Password Requirements Checklist -->
+                  <div class="checklist-box p-3 mb-3" id="passwordChecklist">
+                    <div class="small fw-semibold text-dark mb-2">
+                      Password Requirements:
+                    </div>
+                    <div class="row g-2">
+                      <div class="col-sm-6">
+                        <div class="rule-item" id="ruleMinLength">
+                          <i class="bi bi-circle"></i>
+                          <span>Minimum 8 characters (<span id="ruleLengthCount">0</span>/8)</span>
+                        </div>
+                      </div>
+                      <div class="col-sm-6">
+                        <div class="rule-item" id="ruleUppercase">
+                          <i class="bi bi-circle"></i>
+                          <span>At least 1 uppercase (A–Z)</span>
+                        </div>
+                      </div>
+                      <div class="col-sm-6">
+                        <div class="rule-item" id="ruleSpecialChar">
+                          <i class="bi bi-circle"></i>
+                          <span>At least 1 special character (!@#...)</span>
+                        </div>
+                      </div>
+                      <div class="col-sm-6">
+                        <div class="rule-item" id="ruleThreeNumbers">
+                          <i class="bi bi-circle"></i>
+                          <span>At least 3 numbers (<span id="ruleDigitCount">0</span>/3)</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Remember Me -->
+                  <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="rememberMe" checked />
+                      <label class="form-check-label small text-secondary" for="rememberMe">
+                        Keep me signed in on this device
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-civic btn-lg" id="signInBtn">
+                      <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const SESSION_KEY = 'civicbridge_session_v1';
+      const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+      function validateEmail(value) {
+        const trimmed = String(value || '').trim();
+        if (!trimmed) {
+          return { valid: false, message: 'Email address is required.' };
+        }
+        if (!EMAIL_REGEX.test(trimmed)) {
+          return { valid: false, message: 'Please enter a valid email address (e.g., name@example.org).' };
+        }
+        return { valid: true, message: '' };
+      }
+
+      function evaluatePasswordRules(value) {
+        const password = String(value || '');
+        const digitMatches = password.match(/\d/g) || [];
+        const hasMinLength = password.length >= 8;
+        const hasUppercase = /[A-Z]/.test(password);
+        const hasSpecialChar = /[^A-Za-z0-9\s]/.test(password);
+        const digitCount = digitMatches.length;
+        const hasThreeNumbers = digitCount >= 3;
+
+        const missing = [];
+        if (!hasMinLength) {
+          missing.push('minimum 8 characters (currently ' + password.length + ')');
+        }
+        if (!hasUppercase) {
+          missing.push('at least 1 uppercase letter');
+        }
+        if (!hasSpecialChar) {
+          missing.push('at least 1 special character');
+        }
+        if (!hasThreeNumbers) {
+          missing.push('at least 3 numbers (currently ' + digitCount + ')');
+        }
+
+        const passedCount =
+          (hasMinLength ? 1 : 0) +
+          (hasUppercase ? 1 : 0) +
+          (hasSpecialChar ? 1 : 0) +
+          (hasThreeNumbers ? 1 : 0);
+
+        return {
+          valid: missing.length === 0,
+          length: password.length,
+          digitCount: digitCount,
+          hasMinLength: hasMinLength,
+          hasUppercase: hasUppercase,
+          hasSpecialChar: hasSpecialChar,
+          hasThreeNumbers: hasThreeNumbers,
+          passedCount: passedCount,
+          missing: missing,
+          message:
+            missing.length === 0
+              ? ''
+              : 'Password must include: ' + missing.join(', ') + '.'
+        };
+      }
+
+      function updateRuleElement(el, passed, showFailure) {
+        if (!el) return;
+        const icon = el.querySelector('i');
+        el.classList.remove('rule-pass', 'rule-fail');
+        if (passed) {
+          el.classList.add('rule-pass');
+          if (icon) icon.className = 'bi bi-check-circle-fill';
+        } else if (showFailure) {
+          el.classList.add('rule-fail');
+          if (icon) icon.className = 'bi bi-x-circle-fill';
+        } else {
+          if (icon) icon.className = 'bi bi-circle';
+        }
+      }
+
+      function updatePasswordChecklistUI(passwordValue, showFailures) {
+        const evalResult = evaluatePasswordRules(passwordValue);
+        const hasInput = String(passwordValue || '').length > 0;
+        const markFail = Boolean(showFailures || hasInput);
+
+        document.getElementById('ruleLengthCount').textContent = String(evalResult.length);
+        document.getElementById('ruleDigitCount').textContent = String(Math.min(evalResult.digitCount, 3));
+
+        updateRuleElement(document.getElementById('ruleMinLength'), evalResult.hasMinLength, markFail);
+        updateRuleElement(document.getElementById('ruleUppercase'), evalResult.hasUppercase, markFail);
+        updateRuleElement(document.getElementById('ruleSpecialChar'), evalResult.hasSpecialChar, markFail);
+        updateRuleElement(document.getElementById('ruleThreeNumbers'), evalResult.hasThreeNumbers, markFail);
+
+        const bar = document.getElementById('passwordStrengthBar');
+        const label = document.getElementById('passwordStrengthLabel');
+        const pct = hasInput ? Math.max(10, evalResult.passedCount * 25) : 0;
+
+        bar.style.width = pct + '%';
+        bar.setAttribute('aria-valuenow', String(pct));
+        bar.className = 'progress-bar';
+
+        if (!hasInput) {
+          bar.classList.add('bg-danger');
+          label.textContent = 'Not entered';
+          label.className = 'small fw-semibold text-muted';
+        } else if (evalResult.passedCount <= 1) {
+          bar.classList.add('bg-danger');
+          label.textContent = 'Weak';
+          label.className = 'small fw-semibold text-danger';
+        } else if (evalResult.passedCount === 2) {
+          bar.classList.add('bg-warning');
+          label.textContent = 'Fair';
+          label.className = 'small fw-semibold text-warning';
+        } else if (evalResult.passedCount === 3) {
+          bar.classList.add('bg-info');
+          label.textContent = 'Almost ready';
+          label.className = 'small fw-semibold text-info';
+        } else {
+          bar.classList.add('bg-success');
+          label.textContent = 'Strong (All rules met)';
+          label.className = 'small fw-semibold text-success';
+        }
+
+        return evalResult;
+      }
+
+      function applyFieldState(inputEl, errorEl, result) {
+        if (result.valid) {
+          inputEl.classList.remove('is-invalid');
+          inputEl.classList.add('is-valid');
+          inputEl.setAttribute('aria-invalid', 'false');
+        } else {
+          inputEl.classList.remove('is-valid');
+          inputEl.classList.add('is-invalid');
+          inputEl.setAttribute('aria-invalid', 'true');
+          if (errorEl) {
+            errorEl.textContent = result.message;
+          }
+        }
+        return result.valid;
+      }
+
+      function renderSummaryErrors(summaryEl, errors) {
+        if (!summaryEl) return;
+        if (errors.length === 0) {
+          summaryEl.classList.add('d-none');
+          summaryEl.innerHTML = '';
+          return;
+        }
+        summaryEl.classList.remove('d-none');
+        summaryEl.innerHTML = '';
+
+        const heading = document.createElement('div');
+        heading.className = 'fw-semibold mb-1';
+        heading.textContent =
+          'Please fix ' + errors.length + ' sign-in ' + (errors.length === 1 ? 'issue' : 'issues') + ':';
+        summaryEl.appendChild(heading);
+
+        const list = document.createElement('ul');
+        list.className = 'mb-0 ps-3 small';
+        errors.forEach(function (err) {
+          const li = document.createElement('li');
+          li.textContent = err;
+          list.appendChild(li);
+        });
+        summaryEl.appendChild(list);
+      }
+
+      function loadSessionUI() {
+        const banner = document.getElementById('existingSessionBanner');
+        const emailSpan = document.getElementById('existingSessionEmail');
+        try {
+          const raw = localStorage.getItem(SESSION_KEY);
+          if (!raw) {
+            banner.classList.add('d-none');
+            return;
+          }
+          const session = JSON.parse(raw);
+          if (session && session.email) {
+            emailSpan.textContent = session.email;
+            banner.classList.remove('d-none');
+          } else {
+            banner.classList.add('d-none');
+          }
+        } catch (err) {
+          banner.classList.add('d-none');
+        }
+      }
+
+      function clearSession() {
+        try {
+          localStorage.removeItem(SESSION_KEY);
+        } catch (err) {
+          // Ignore storage errors
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        const form = document.getElementById('loginForm');
+        const emailInput = document.getElementById('loginEmail');
+        const emailError = document.getElementById('loginEmailError');
+        const passwordInput = document.getElementById('loginPassword');
+        const passwordError = document.getElementById('loginPasswordError');
+        const summaryEl = document.getElementById('loginValidationSummary');
+        const successBox = document.getElementById('loginSuccessBox');
+        const successMessage = document.getElementById('loginSuccessMessage');
+        const toggleBtn = document.getElementById('togglePasswordBtn');
+        const toggleIcon = document.getElementById('togglePasswordIcon');
+
+        loadSessionUI();
+
+        toggleBtn.addEventListener('click', function () {
+          const isHidden = passwordInput.type === 'password';
+          passwordInput.type = isHidden ? 'text' : 'password';
+          toggleIcon.className = isHidden ? 'bi bi-eye-slash' : 'bi bi-eye';
+          toggleBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+        });
+
+        emailInput.addEventListener('blur', function () {
+          emailInput.dataset.touched = 'true';
+          applyFieldState(emailInput, emailError, validateEmail(emailInput.value));
+        });
+
+        emailInput.addEventListener('input', function () {
+          if (
+            emailInput.dataset.touched === 'true' ||
+            emailInput.classList.contains('is-invalid') ||
+            emailInput.classList.contains('is-valid')
+          ) {
+            applyFieldState(emailInput, emailError, validateEmail(emailInput.value));
+          }
+        });
+
+        passwordInput.addEventListener('blur', function () {
+          passwordInput.dataset.touched = 'true';
+          const pwResult = updatePasswordChecklistUI(passwordInput.value, true);
+          applyFieldState(passwordInput, passwordError, pwResult);
+        });
+
+        passwordInput.addEventListener('input', function () {
+          const pwResult = updatePasswordChecklistUI(
+            passwordInput.value,
+            passwordInput.dataset.touched === 'true' || passwordInput.classList.contains('is-invalid')
+          );
+          if (
+            passwordInput.dataset.touched === 'true' ||
+            passwordInput.classList.contains('is-invalid') ||
+            passwordInput.classList.contains('is-valid')
+          ) {
+            applyFieldState(passwordInput, passwordError, pwResult);
+          }
+        });
+
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          emailInput.dataset.touched = 'true';
+          passwordInput.dataset.touched = 'true';
+
+          const emailRes = validateEmail(emailInput.value);
+          const pwRes = updatePasswordChecklistUI(passwordInput.value, true);
+
+          const emailValid = applyFieldState(emailInput, emailError, emailRes);
+          const pwValid = applyFieldState(passwordInput, passwordError, pwRes);
+
+          const errors = [];
+          if (!emailValid) errors.push('Email: ' + emailRes.message);
+          if (!pwValid) errors.push(pwRes.message);
+
+          renderSummaryErrors(summaryEl, errors);
+
+          if (!emailValid) {
+            emailInput.focus();
+            return;
+          }
+          if (!pwValid) {
+            passwordInput.focus();
+            return;
+          }
+
+          const sessionData = {
+            email: emailInput.value.trim(),
+            remember: Boolean(document.getElementById('rememberMe').checked),
+            signedInAt: new Date().toISOString()
+          };
+
+          try {
+            localStorage.setItem(SESSION_KEY, JSON.stringify(sessionData));
+          } catch (err) {
+            // Ignore storage errors
+          }
+
+          form.classList.add('d-none');
+          document.getElementById('existingSessionBanner').classList.add('d-none');
+          successMessage.textContent =
+            'Authenticated as ' + sessionData.email + '. All password security requirements verified.';
+          successBox.classList.remove('d-none');
+        });
+
+        function resetToSignInForm() {
+          clearSession();
+          form.reset();
+          form.classList.remove('d-none');
+          successBox.classList.add('d-none');
+          renderSummaryErrors(summaryEl, []);
+          [emailInput, passwordInput].forEach(function (el) {
+            el.classList.remove('is-valid', 'is-invalid');
+            el.removeAttribute('aria-invalid');
+            delete el.dataset.touched;
+          });
+          passwordInput.type = 'password';
+          toggleIcon.className = 'bi bi-eye';
+          updatePasswordChecklistUI('', false);
+          loadSessionUI();
+        }
+
+        document.getElementById('signOutResetBtn').addEventListener('click', resetToSignInForm);
+        document.getElementById('bannerSignOutBtn').addEventListener('click', resetToSignInForm);
+      });
+    })();
+  </script>
+</body>
+</html>

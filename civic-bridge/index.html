@@ -1,0 +1,3379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicBridge — Connect Community Problems With Problem Solvers</title>
+  <meta
+    name="description"
+    content="A digital platform connecting local community challenges with volunteers, nonprofits, and organizations ready to solve them."
+  />
+
+  <!-- Bootstrap 5.3 CSS & Bootstrap Icons -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --civic-primary: #0f766e;
+      --civic-primary-dark: #115e59;
+      --civic-primary-soft: #ccfbf1;
+      --civic-primary-tint: #f0fdfa;
+      --civic-accent: #d97706;
+      --civic-ink: #0f172a;
+      --civic-muted: #475569;
+      --civic-border: #e2e8f0;
+      --civic-bg: #f8fafc;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--civic-ink);
+      background-color: var(--civic-bg);
+      line-height: 1.6;
+    }
+
+    /* Brand & Navigation */
+    .navbar-civic {
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--civic-border);
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--civic-primary), #14b8a6);
+      color: #ffffff;
+      font-size: 1.15rem;
+    }
+
+    /* Primary Buttons */
+    .btn-civic {
+      background-color: var(--civic-primary);
+      border-color: var(--civic-primary);
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    .btn-civic:hover,
+    .btn-civic:focus {
+      background-color: var(--civic-primary-dark);
+      border-color: var(--civic-primary-dark);
+      color: #ffffff;
+    }
+
+    .btn-outline-civic {
+      color: var(--civic-primary);
+      border-color: var(--civic-primary);
+      font-weight: 500;
+    }
+
+    .btn-outline-civic:hover,
+    .btn-outline-civic:focus {
+      background-color: var(--civic-primary);
+      border-color: var(--civic-primary);
+      color: #ffffff;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      background: radial-gradient(circle at top right, #ccfbf1 0%, #f0fdfa 42%, #ffffff 100%);
+      border-bottom: 1px solid var(--civic-border);
+    }
+
+    .hero-badge {
+      background-color: var(--civic-primary-soft);
+      color: var(--civic-primary-dark);
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .stat-card {
+      background: #ffffff;
+      border: 1px solid var(--civic-border);
+      border-radius: 14px;
+      padding: 1.15rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
+    }
+
+    .stat-value {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--civic-primary);
+      line-height: 1.2;
+    }
+
+    /* Step Cards */
+    .step-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--civic-primary-tint);
+      color: var(--civic-primary);
+      font-size: 1.35rem;
+    }
+
+    /* Problem & Helper Cards */
+    .problem-card,
+    .helper-card {
+      border: 1px solid var(--civic-border);
+      border-radius: 14px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .problem-card:hover,
+    .helper-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.07);
+      border-color: #99f6e4;
+    }
+
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .urgency-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+
+    /* Form Section */
+    .form-card {
+      border: 1px solid var(--civic-border);
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+    }
+
+    .required-star {
+      color: #dc2626;
+      margin-left: 2px;
+    }
+
+    .char-counter {
+      font-size: 0.8rem;
+      color: var(--civic-muted);
+    }
+
+    .char-counter.limit-near {
+      color: var(--civic-accent);
+      font-weight: 600;
+    }
+
+    /* Filter Pill Buttons */
+    .filter-pill.active {
+      background-color: var(--civic-primary);
+      border-color: var(--civic-primary);
+      color: #ffffff;
+    }
+
+    /* Pledged Helper Item in Detail Modal */
+    .pledge-item {
+      background-color: var(--civic-bg);
+      border: 1px solid var(--civic-border);
+      border-radius: 10px;
+    }
+
+    /* Page-by-Page Wizard Controls */
+    .wizard-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.5rem;
+    }
+
+    .wizard-step-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6rem 0.75rem;
+      border-radius: 10px;
+      border: 1px solid var(--civic-border);
+      background-color: #ffffff;
+      color: var(--civic-muted);
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+
+    .wizard-step-btn:hover {
+      border-color: #99f6e4;
+    }
+
+    .wizard-step-btn.active {
+      background-color: var(--civic-primary);
+      border-color: var(--civic-primary);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .wizard-step-btn.completed {
+      background-color: var(--civic-primary-tint);
+      border-color: #99f6e4;
+      color: var(--civic-primary-dark);
+    }
+
+    .wizard-step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      background-color: rgba(15, 23, 42, 0.08);
+    }
+
+    .wizard-step-btn.active .wizard-step-num {
+      background-color: rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+    }
+
+    .wizard-step-btn.completed .wizard-step-num {
+      background-color: var(--civic-primary);
+      color: #ffffff;
+    }
+
+    .wizard-review-box {
+      background-color: var(--civic-primary-tint);
+      border: 1px solid #99f6e4;
+      border-radius: 12px;
+    }
+
+    /* Focus accessibility */
+    .form-control:focus,
+    .form-select:focus {
+      border-color: #14b8a6;
+      box-shadow: 0 0 0 0.2rem rgba(15, 118, 110, 0.18);
+    }
+
+    .form-control.is-invalid:focus,
+    .form-select.is-invalid:focus {
+      border-color: #dc3545;
+      box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.2);
+    }
+
+    .form-control.is-valid:focus,
+    .form-select.is-valid:focus {
+      border-color: #198754;
+      box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.2);
+    }
+
+    /* Footer */
+    .civic-footer {
+      background-color: #0f172a;
+      color: #cbd5e1;
+    }
+
+    .civic-footer a {
+      color: #99f6e4;
+      text-decoration: none;
+    }
+
+    .civic-footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Navigation -->
+  <nav class="navbar navbar-expand-lg sticky-top navbar-civic">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-dark" href="#">
+        <span class="brand-mark"><i class="bi bi-people-fill"></i></span>
+        <span>CivicBridge</span>
+      </a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#mainNavbar"
+        aria-controls="mainNavbar"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+          <li class="nav-item">
+            <a class="nav-link" href="#how-it-works">How It Works</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#problems-section">Community Needs</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#helpers-section">Helpers &amp; Orgs</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#report-section">Report Problem</a>
+          </li>
+        </ul>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <a href="#report-section" class="btn btn-outline-civic btn-sm px-3">
+            <i class="bi bi-megaphone me-1"></i>Report Issue
+          </a>
+          <button
+            type="button"
+            class="btn btn-civic btn-sm px-3"
+            data-bs-toggle="modal"
+            data-bs-target="#registerHelperModal"
+          >
+            <i class="bi bi-building-add me-1"></i>Join as Helper / Org
+          </button>
+          <a href="login.html" id="navSignInBtn" class="btn btn-outline-secondary btn-sm px-3">
+            <i class="bi bi-box-arrow-in-right me-1"></i>Sign In
+          </a>
+          <div id="navUserSession" class="d-none align-items-center gap-2">
+            <span class="badge bg-success-subtle text-success-emphasis border px-2 py-2" id="navUserEmail"></span>
+            <button type="button" id="navSignOutBtn" class="btn btn-outline-secondary btn-sm">
+              <i class="bi bi-box-arrow-right me-1"></i>Sign Out
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero-section py-5">
+    <div class="container py-lg-4">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <span class="badge rounded-pill hero-badge px-3 py-2 mb-3">
+            <i class="bi bi-geo-alt-fill me-1"></i>Village &amp; City Development Network
+          </span>
+          <h1 class="display-5 fw-bold mb-3">
+            Rebuild &amp; Develop Our Villages and Cities Together
+          </h1>
+          <p class="lead text-secondary mb-4">
+            CivicBridge connects residents reporting damaged roads, water pipeline leaks, school facility
+            repairs, and civic reconstruction needs with volunteers, NGOs, engineers, and organizations
+            equipped to solve them.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#report-section" class="btn btn-civic btn-lg px-4">
+              <i class="bi bi-plus-circle me-2"></i>Post a Community Problem
+            </a>
+            <a href="#problems-section" class="btn btn-outline-civic btn-lg px-4">
+              <i class="bi bi-search me-2"></i>Browse Open Needs
+            </a>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="row g-3">
+            <div class="col-6">
+              <div class="stat-card h-100">
+                <div class="d-flex align-items-center justify-content-between mb-1">
+                  <span class="small text-secondary fw-semibold">Reported Issues</span>
+                  <i class="bi bi-clipboard2-pulse text-success fs-5"></i>
+                </div>
+                <div class="stat-value" id="statTotalProblems">0</div>
+                <div class="small text-muted">Across villages &amp; wards</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="stat-card h-100">
+                <div class="d-flex align-items-center justify-content-between mb-1">
+                  <span class="small text-secondary fw-semibold">Helpers &amp; Orgs</span>
+                  <i class="bi bi-shield-check text-primary fs-5"></i>
+                </div>
+                <div class="stat-value" id="statTotalHelpers">0</div>
+                <div class="small text-muted">Ready to step in</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="stat-card h-100">
+                <div class="d-flex align-items-center justify-content-between mb-1">
+                  <span class="small text-secondary fw-semibold">In Progress</span>
+                  <i class="bi bi-tools text-warning fs-5"></i>
+                </div>
+                <div class="stat-value" id="statInProgress">0</div>
+                <div class="small text-muted">Active collaborations</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="stat-card h-100">
+                <div class="d-flex align-items-center justify-content-between mb-1">
+                  <span class="small text-secondary fw-semibold">Resolved</span>
+                  <i class="bi bi-check2-circle text-success fs-5"></i>
+                </div>
+                <div class="stat-value" id="statResolved">0</div>
+                <div class="small text-muted">Community wins</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- How It Works -->
+    <section id="how-it-works" class="py-5 bg-white border-bottom">
+      <div class="container">
+        <div class="text-center mb-4">
+          <h2 class="h3 fw-bold">How CivicBridge Works</h2>
+          <p class="text-secondary mb-0">Three transparent steps from local need to lasting solution.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="card h-100 border-0 bg-light-subtle p-3 rounded-4">
+              <div class="card-body">
+                <div class="step-icon mb-3"><i class="bi bi-megaphone"></i></div>
+                <h3 class="h5 fw-bold">1. Report a Local Problem</h3>
+                <p class="text-secondary small mb-0">
+                  Residents submit clear details—location, category, and urgency—validated to ensure
+                  responders receive actionable information.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card h-100 border-0 bg-light-subtle p-3 rounded-4">
+              <div class="card-body">
+                <div class="step-icon mb-3"><i class="bi bi-diagram-3"></i></div>
+                <h3 class="h5 fw-bold">2. Connect With Problem Solvers</h3>
+                <p class="text-secondary small mb-0">
+                  Skilled volunteers, NGOs, and civic organizations filter issues by area and pledge
+                  hands-on help, equipment, or funding.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card h-100 border-0 bg-light-subtle p-3 rounded-4">
+              <div class="card-body">
+                <div class="step-icon mb-3"><i class="bi bi-patch-check"></i></div>
+                <h3 class="h5 fw-bold">3. Track Progress &amp; Resolve</h3>
+                <p class="text-secondary small mb-0">
+                  Follow live pledges and transition issues from Open to In Progress and Resolved so the
+                  entire neighborhood stays informed.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Community Problem Board -->
+    <section id="problems-section" class="py-5">
+      <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-3">
+          <div>
+            <h2 class="h3 fw-bold mb-1">Village &amp; City Reconstruction Needs</h2>
+            <p class="text-secondary mb-0">
+              Explore road repairs, water pipeline issues, school reconstructions, and civic development needs.
+            </p>
+          </div>
+          <div class="text-md-end">
+            <span class="badge bg-white text-dark border px-3 py-2" id="problemsCountLabel">
+              Showing 0 issues
+            </span>
+          </div>
+        </div>
+
+        <!-- Filters Toolbar -->
+        <div class="card border shadow-sm rounded-4 mb-4">
+          <div class="card-body">
+            <div class="row g-2 align-items-center">
+              <div class="col-lg-4 col-md-6">
+                <label for="filterSearch" class="form-label visually-hidden">Search problems</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-white">
+                    <i class="bi bi-search text-muted"></i>
+                  </span>
+                  <input
+                    type="search"
+                    id="filterSearch"
+                    class="form-control"
+                    placeholder="Search roads, water pipelines, schools, village, or city ward..."
+                  />
+                </div>
+              </div>
+              <div class="col-lg-2 col-md-3 col-6">
+                <label for="filterCategory" class="form-label visually-hidden">Category</label>
+                <select id="filterCategory" class="form-select">
+                  <option value="all">All Categories</option>
+                  <option value="Roads & Transport">Roads &amp; Transport</option>
+                  <option value="Water & Pipelines">Water &amp; Pipelines</option>
+                  <option value="Schools & Education">Schools &amp; Education</option>
+                  <option value="Power & Streetlights">Power &amp; Streetlights</option>
+                  <option value="Healthcare Facilities">Healthcare Facilities</option>
+                  <option value="Civic & Public Spaces">Civic &amp; Public Spaces</option>
+                </select>
+              </div>
+              <div class="col-lg-2 col-md-3 col-6">
+                <label for="filterStatus" class="form-label visually-hidden">Status</label>
+                <select id="filterStatus" class="form-select">
+                  <option value="all">All Statuses</option>
+                  <option value="Open">Open</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Resolved">Resolved</option>
+                </select>
+              </div>
+              <div class="col-lg-2 col-md-4 col-6">
+                <label for="filterUrgency" class="form-label visually-hidden">Urgency</label>
+                <select id="filterUrgency" class="form-select">
+                  <option value="all">All Urgencies</option>
+                  <option value="Critical">Critical</option>
+                  <option value="High">High</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Low">Low</option>
+                </select>
+              </div>
+              <div class="col-lg-2 col-md-8 col-6 d-flex gap-2">
+                <select id="filterSort" class="form-select" aria-label="Sort problems">
+                  <option value="newest">Newest</option>
+                  <option value="urgent">Most Urgent</option>
+                  <option value="supported">Most Supported</option>
+                </select>
+                <button
+                  type="button"
+                  id="clearFiltersBtn"
+                  class="btn btn-outline-secondary"
+                  title="Clear all filters"
+                >
+                  <i class="bi bi-arrow-counterclockwise"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Problems Grid -->
+        <div id="problemsGrid" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4"></div>
+
+        <!-- Empty State -->
+        <div id="problemsEmptyState" class="text-center py-5 d-none">
+          <div class="p-4 bg-white border rounded-4 mx-auto" style="max-width: 480px;">
+            <i class="bi bi-inbox fs-1 text-secondary"></i>
+            <h3 class="h5 fw-bold mt-2">No matching community problems</h3>
+            <p class="text-secondary small mb-3">
+              Try adjusting your search query or filter selections.
+            </p>
+            <button type="button" id="resetFiltersEmptyBtn" class="btn btn-outline-civic btn-sm">
+              Reset Filters
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Helpers & Organizations Directory -->
+    <section id="helpers-section" class="py-5 bg-white border-top border-bottom">
+      <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+          <div>
+            <h2 class="h3 fw-bold mb-1">Active Helpers &amp; Partner Organizations</h2>
+            <p class="text-secondary mb-0">
+              Verified volunteers, nonprofits, and civic groups ready to collaborate.
+            </p>
+          </div>
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <div class="btn-group" role="group" aria-label="Filter helpers">
+              <button
+                type="button"
+                class="btn btn-outline-secondary btn-sm filter-pill active"
+                data-helper-filter="all"
+              >
+                All
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-secondary btn-sm filter-pill"
+                data-helper-filter="Organization"
+              >
+                Organizations
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-secondary btn-sm filter-pill"
+                data-helper-filter="Volunteer"
+              >
+                Volunteers
+              </button>
+            </div>
+            <button
+              type="button"
+              class="btn btn-civic btn-sm"
+              data-bs-toggle="modal"
+              data-bs-target="#registerHelperModal"
+            >
+              <i class="bi bi-plus-lg me-1"></i>Register Helper / Org
+            </button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <span class="small text-muted" id="helpersCountLabel">0 active helpers</span>
+        </div>
+
+        <div id="helpersGrid" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4"></div>
+      </div>
+    </section>
+
+    <!-- Report a Community Problem Form -->
+    <section id="report-section" class="py-5">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-9">
+            <div class="card form-card bg-white">
+              <div class="card-body p-4 p-md-5">
+                <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+                  <div>
+                    <span class="badge rounded-pill text-bg-light border mb-2">
+                      <i class="bi bi-shield-check text-success me-1"></i>Page-by-Page Validated Wizard
+                    </span>
+                    <h2 class="h3 fw-bold mb-1">Report a Community Problem</h2>
+                    <p class="text-secondary mb-0">
+                      Complete each page below. Each page validates before moving to the next step.
+                      Fields marked with <span class="required-star">*</span> are required.
+                    </p>
+                  </div>
+                  <span class="badge bg-success-subtle text-success-emphasis px-3 py-2" id="reportWizardBadge">
+                    Page 1 of 3
+                  </span>
+                </div>
+
+                <!-- Step Progress & Indicators -->
+                <div class="mb-4">
+                  <div class="progress mb-3" style="height: 8px;" aria-label="Form completion progress">
+                    <div
+                      id="reportWizardProgress"
+                      class="progress-bar bg-success"
+                      role="progressbar"
+                      style="width: 33%;"
+                      aria-valuenow="33"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                    ></div>
+                  </div>
+                  <div class="wizard-steps" id="reportStepNav">
+                    <button type="button" class="wizard-step-btn active" data-wizard-step="0">
+                      <span class="wizard-step-num">1</span>
+                      <span>Reporter &amp; Location</span>
+                    </button>
+                    <button type="button" class="wizard-step-btn" data-wizard-step="1">
+                      <span class="wizard-step-num">2</span>
+                      <span>Issue &amp; Category</span>
+                    </button>
+                    <button type="button" class="wizard-step-btn" data-wizard-step="2">
+                      <span class="wizard-step-num">3</span>
+                      <span>Details &amp; Confirm</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Validation Summary Alert -->
+                <div
+                  id="problemValidationSummary"
+                  class="alert alert-danger d-none"
+                  role="alert"
+                  aria-live="polite"
+                ></div>
+
+                <form id="reportProblemForm" novalidate>
+                  <!-- Page 1: Reporter & Location -->
+                  <div id="reportPage1" class="wizard-page">
+                    <h3 class="h5 fw-bold mb-3">Page 1: Reporter Contact &amp; Location</h3>
+                    <div class="row g-3">
+                      <!-- Reporter Name -->
+                      <div class="col-md-6">
+                        <label for="reporterName" class="form-label fw-semibold">
+                          Your Full Name<span class="required-star">*</span>
+                        </label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="reporterName"
+                          placeholder="e.g., Maya Patel"
+                          maxlength="60"
+                          required
+                        />
+                        <div class="invalid-feedback" id="reporterNameError">
+                          Please enter your full name (3–60 characters, letters only).
+                        </div>
+                        <div class="valid-feedback">Looks good!</div>
+                      </div>
+
+                      <!-- Reporter Email -->
+                      <div class="col-md-6">
+                        <label for="reporterEmail" class="form-label fw-semibold">
+                          Email Address<span class="required-star">*</span>
+                        </label>
+                        <input
+                          type="email"
+                          class="form-control"
+                          id="reporterEmail"
+                          placeholder="e.g., maya@example.org"
+                          required
+                        />
+                        <div class="invalid-feedback" id="reporterEmailError">
+                          Please provide a valid email address.
+                        </div>
+                        <div class="valid-feedback">Valid email format.</div>
+                      </div>
+
+                      <!-- Reporter Phone (Optional with validation) -->
+                      <div class="col-md-6">
+                        <label for="reporterPhone" class="form-label fw-semibold">
+                          Phone Number <span class="text-muted fw-normal">(Optional)</span>
+                        </label>
+                        <input
+                          type="tel"
+                          class="form-control"
+                          id="reporterPhone"
+                          placeholder="e.g., +1 555 234 5678"
+                        />
+                        <div class="invalid-feedback" id="reporterPhoneError">
+                          If provided, enter a valid 10–15 digit phone number.
+                        </div>
+                      </div>
+
+                      <!-- Location / Village / City Ward -->
+                      <div class="col-md-6">
+                        <label for="problemLocation" class="form-label fw-semibold">
+                          Village / City Ward / Location<span class="required-star">*</span>
+                        </label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="problemLocation"
+                          placeholder="e.g., Rampur Village, Ward 4 / Station Road"
+                          maxlength="80"
+                          required
+                        />
+                        <div class="invalid-feedback" id="problemLocationError">
+                          Please specify a village, city ward, or location (at least 3 characters).
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Page 2: Problem Title, Category & Urgency -->
+                  <div id="reportPage2" class="wizard-page d-none">
+                    <h3 class="h5 fw-bold mb-3">Page 2: Problem &amp; Reconstruction Type</h3>
+                    <div class="row g-3">
+                      <!-- Problem Title -->
+                      <div class="col-12">
+                        <div class="d-flex justify-content-between align-items-center">
+                          <label for="problemTitle" class="form-label fw-semibold mb-1">
+                            Problem Title<span class="required-star">*</span>
+                          </label>
+                          <span class="char-counter" id="problemTitleCounter">0 / 100</span>
+                        </div>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="problemTitle"
+                          placeholder="e.g., Damaged road & broken drinking water pipeline near primary school"
+                          maxlength="100"
+                          required
+                        />
+                        <div class="invalid-feedback" id="problemTitleError">
+                          Title must be between 8 and 100 characters.
+                        </div>
+                      </div>
+
+                      <!-- Category -->
+                      <div class="col-md-6">
+                        <label for="problemCategory" class="form-label fw-semibold">
+                          Category<span class="required-star">*</span>
+                        </label>
+                        <select class="form-select" id="problemCategory" required>
+                          <option value="">Choose a category...</option>
+                          <option value="Roads & Transport">Roads &amp; Transport</option>
+                          <option value="Water & Pipelines">Water &amp; Pipelines</option>
+                          <option value="Schools & Education">Schools &amp; Education</option>
+                          <option value="Power & Streetlights">Power &amp; Streetlights</option>
+                          <option value="Healthcare Facilities">Healthcare Facilities</option>
+                          <option value="Civic & Public Spaces">Civic &amp; Public Spaces</option>
+                        </select>
+                        <div class="invalid-feedback" id="problemCategoryError">
+                          Please select a category for this issue.
+                        </div>
+                      </div>
+
+                      <!-- Urgency -->
+                      <div class="col-md-6">
+                        <label for="problemUrgency" class="form-label fw-semibold">
+                          Urgency Level<span class="required-star">*</span>
+                        </label>
+                        <select class="form-select" id="problemUrgency" required>
+                          <option value="">Select urgency...</option>
+                          <option value="Low">Low — Non-urgent improvement</option>
+                          <option value="Medium">Medium — Needs attention soon</option>
+                          <option value="High">High — Affecting daily safety/access</option>
+                          <option value="Critical">Critical — Immediate response needed</option>
+                        </select>
+                        <div class="invalid-feedback" id="problemUrgencyError">
+                          Please select an urgency level.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Page 3: Detailed Description, Review & Confirmation -->
+                  <div id="reportPage3" class="wizard-page d-none">
+                    <h3 class="h5 fw-bold mb-3">Page 3: Description, Review &amp; Submit</h3>
+                    <div class="row g-3">
+                      <!-- Description -->
+                      <div class="col-12">
+                        <div class="d-flex justify-content-between align-items-center">
+                          <label for="problemDescription" class="form-label fw-semibold mb-1">
+                            Detailed Description &amp; Needed Support<span class="required-star">*</span>
+                          </label>
+                          <span class="char-counter" id="problemDescriptionCounter">0 / 600</span>
+                        </div>
+                        <textarea
+                          class="form-control"
+                          id="problemDescription"
+                          rows="4"
+                          maxlength="600"
+                          placeholder="Describe the damage or reconstruction need (road length, pipeline leak, school roof/water facility, clinic repair), who is affected, and what materials, engineers, or volunteers are needed..."
+                          required
+                        ></textarea>
+                        <div class="invalid-feedback" id="problemDescriptionError">
+                          Please provide a detailed description (at least 25 characters).
+                        </div>
+                      </div>
+
+                      <!-- Live Review Box -->
+                      <div class="col-12">
+                        <div class="wizard-review-box p-3" id="reportReviewSummary"></div>
+                      </div>
+
+                      <!-- Consent Checkbox -->
+                      <div class="col-12">
+                        <div class="form-check">
+                          <input
+                            class="form-check-input"
+                            type="checkbox"
+                            id="problemTerms"
+                            required
+                          />
+                          <label class="form-check-label small text-secondary" for="problemTerms">
+                            I confirm this report is accurate and understand it will be displayed publicly
+                            on the CivicBridge board so community helpers can respond.
+                          </label>
+                          <div class="invalid-feedback" id="problemTermsError">
+                            You must confirm accuracy before submitting.
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Wizard Navigation Footer -->
+                  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-4 mt-4 border-top">
+                    <div class="d-flex gap-2">
+                      <button
+                        type="button"
+                        id="reportPrevBtn"
+                        class="btn btn-outline-secondary d-none"
+                      >
+                        <i class="bi bi-arrow-left me-1"></i>Previous Page
+                      </button>
+                      <button
+                        type="button"
+                        id="resetProblemFormBtn"
+                        class="btn btn-outline-secondary"
+                      >
+                        Reset
+                      </button>
+                    </div>
+                    <div class="d-flex gap-2">
+                      <button type="button" id="reportNextBtn" class="btn btn-civic px-4">
+                        Next Page<i class="bi bi-arrow-right ms-1"></i>
+                      </button>
+                      <button type="submit" id="reportSubmitBtn" class="btn btn-civic px-4 d-none">
+                        <i class="bi bi-send-check me-2"></i>Submit Community Problem
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="civic-footer py-4 mt-4">
+    <div class="container">
+      <div class="row align-items-center gy-3">
+        <div class="col-md-6">
+          <div class="d-flex align-items-center gap-2 fw-bold text-white mb-1">
+            <i class="bi bi-people-fill text-info"></i>
+            <span>CivicBridge</span>
+          </div>
+          <p class="small mb-0 text-secondary">
+            Built with HTML5, Bootstrap 5, and Vanilla JavaScript client-side validation.
+          </p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <div class="d-flex flex-wrap justify-content-md-end align-items-center gap-3 small">
+            <a href="#problems-section">Needs Board</a>
+            <a href="#helpers-section">Helpers</a>
+            <a href="#report-section">Report Problem</a>
+            <button
+              type="button"
+              id="resetDemoDataBtn"
+              class="btn btn-outline-light btn-sm"
+            >
+              <i class="bi bi-arrow-repeat me-1"></i>Reset Demo Data
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal 1: Register Helper / Organization -->
+  <div
+    class="modal fade"
+    id="registerHelperModal"
+    tabindex="-1"
+    aria-labelledby="registerHelperModalLabel"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow">
+        <div class="modal-header border-bottom">
+          <div>
+            <h5 class="modal-title fw-bold" id="registerHelperModalLabel">
+              Join as a Volunteer or Partner Organization
+            </h5>
+            <p class="small text-secondary mb-0">
+              Create your profile so neighborhoods can discover your capabilities.
+            </p>
+          </div>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Close"
+          ></button>
+        </div>
+
+        <form id="registerHelperForm" novalidate>
+          <div class="modal-body p-4">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <div class="wizard-steps flex-grow-1 me-3" id="helperStepNav">
+                <button type="button" class="wizard-step-btn active" data-wizard-step="0">
+                  <span class="wizard-step-num">1</span>
+                  <span>Profile &amp; Contact</span>
+                </button>
+                <button type="button" class="wizard-step-btn" data-wizard-step="1">
+                  <span class="wizard-step-num">2</span>
+                  <span>Expertise &amp; Bio</span>
+                </button>
+              </div>
+              <span class="badge bg-success-subtle text-success-emphasis" id="helperWizardBadge">
+                Page 1 of 2
+              </span>
+            </div>
+            <div class="progress mb-3" style="height: 6px;">
+              <div
+                id="helperWizardProgress"
+                class="progress-bar bg-success"
+                role="progressbar"
+                style="width: 50%;"
+                aria-valuenow="50"
+                aria-valuemin="0"
+                aria-valuemax="100"
+              ></div>
+            </div>
+
+            <div
+              id="helperValidationSummary"
+              class="alert alert-danger d-none"
+              role="alert"
+              aria-live="polite"
+            ></div>
+
+            <!-- Helper Page 1 -->
+            <div id="helperPage1" class="wizard-page">
+              <div class="row g-3">
+                <!-- Entity Type -->
+                <div class="col-12">
+                  <label class="form-label fw-semibold d-block">
+                    Joining As<span class="required-star">*</span>
+                  </label>
+                  <div class="btn-group w-100" role="group" aria-label="Helper type">
+                    <input
+                      type="radio"
+                      class="btn-check"
+                      name="helperType"
+                      id="helperTypeOrg"
+                      value="Organization"
+                      checked
+                    />
+                    <label class="btn btn-outline-civic" for="helperTypeOrg">
+                      <i class="bi bi-building me-1"></i>Organization / NGO / Business
+                    </label>
+
+                    <input
+                      type="radio"
+                      class="btn-check"
+                      name="helperType"
+                      id="helperTypeVol"
+                      value="Volunteer"
+                    />
+                    <label class="btn btn-outline-civic" for="helperTypeVol">
+                      <i class="bi bi-person-heart me-1"></i>Individual Volunteer
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Name -->
+                <div class="col-md-6">
+                  <label for="helperName" class="form-label fw-semibold">
+                    Name / Organization Name<span class="required-star">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="helperName"
+                    placeholder="e.g., BuildTogether Civil Guild"
+                    maxlength="80"
+                    required
+                  />
+                  <div class="invalid-feedback" id="helperNameError">
+                    Please enter a name (2–80 characters).
+                  </div>
+                </div>
+
+                <!-- Email -->
+                <div class="col-md-6">
+                  <label for="helperEmail" class="form-label fw-semibold">
+                    Contact Email<span class="required-star">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    class="form-control"
+                    id="helperEmail"
+                    placeholder="contact@organization.org"
+                    required
+                  />
+                  <div class="invalid-feedback" id="helperEmailError">
+                    Please provide a valid email address.
+                  </div>
+                </div>
+
+                <!-- Phone -->
+                <div class="col-12">
+                  <label for="helperPhone" class="form-label fw-semibold">
+                    Contact Phone<span class="required-star">*</span>
+                  </label>
+                  <input
+                    type="tel"
+                    class="form-control"
+                    id="helperPhone"
+                    placeholder="+1 555 987 6543"
+                    required
+                  />
+                  <div class="invalid-feedback" id="helperPhoneError">
+                    Please enter a valid 10–15 digit phone number.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Helper Page 2 -->
+            <div id="helperPage2" class="wizard-page d-none">
+              <div class="row g-3">
+                <!-- Primary Category -->
+                <div class="col-md-6">
+                  <label for="helperCategory" class="form-label fw-semibold">
+                    Primary Area of Expertise<span class="required-star">*</span>
+                  </label>
+                  <select class="form-select" id="helperCategory" required>
+                    <option value="">Select expertise area...</option>
+                    <option value="Roads & Transport">Roads &amp; Transport</option>
+                    <option value="Water & Pipelines">Water &amp; Pipelines</option>
+                    <option value="Schools & Education">Schools &amp; Education</option>
+                    <option value="Power & Streetlights">Power &amp; Streetlights</option>
+                    <option value="Healthcare Facilities">Healthcare Facilities</option>
+                    <option value="Civic & Public Spaces">Civic &amp; Public Spaces</option>
+                  </select>
+                  <div class="invalid-feedback" id="helperCategoryError">
+                    Please select your primary expertise area.
+                  </div>
+                </div>
+
+                <!-- Location -->
+                <div class="col-md-6">
+                  <label for="helperLocation" class="form-label fw-semibold">
+                    Village / City Service Area<span class="required-star">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="helperLocation"
+                    placeholder="e.g., Metro North & Rampur Block"
+                    maxlength="80"
+                    required
+                  />
+                  <div class="invalid-feedback" id="helperLocationError">
+                    Please enter your service area (at least 2 characters).
+                  </div>
+                </div>
+
+                <!-- Website -->
+                <div class="col-12">
+                  <label for="helperWebsite" class="form-label fw-semibold">
+                    Website URL <span class="text-muted fw-normal">(Optional)</span>
+                  </label>
+                  <input
+                    type="url"
+                    class="form-control"
+                    id="helperWebsite"
+                    placeholder="https://example.org"
+                  />
+                  <div class="invalid-feedback" id="helperWebsiteError">
+                    If provided, URL must start with http:// or https://.
+                  </div>
+                </div>
+
+                <!-- Capabilities / Bio -->
+                <div class="col-12">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <label for="helperBio" class="form-label fw-semibold mb-1">
+                      Skills, Resources &amp; Availability<span class="required-star">*</span>
+                    </label>
+                    <span class="char-counter" id="helperBioCounter">0 / 400</span>
+                  </div>
+                  <textarea
+                    class="form-control"
+                    id="helperBio"
+                    rows="3"
+                    maxlength="400"
+                    placeholder="Describe how you or your organization can help rebuild or solve local issues..."
+                    required
+                  ></textarea>
+                  <div class="invalid-feedback" id="helperBioError">
+                    Please describe your capabilities (at least 15 characters).
+                  </div>
+                </div>
+
+                <!-- Consent -->
+                <div class="col-12">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="helperConsent" required />
+                    <label class="form-check-label small text-secondary" for="helperConsent">
+                      I agree to be listed in the CivicBridge Helpers Directory and respond respectfully
+                      to community requests.
+                    </label>
+                    <div class="invalid-feedback" id="helperConsentError">
+                      Please agree to the directory listing terms.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-footer border-top justify-content-between">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+              Cancel
+            </button>
+            <div class="d-flex gap-2">
+              <button type="button" id="helperPrevBtn" class="btn btn-outline-secondary d-none">
+                <i class="bi bi-arrow-left me-1"></i>Previous
+              </button>
+              <button type="button" id="helperNextBtn" class="btn btn-civic px-4">
+                Next Page<i class="bi bi-arrow-right ms-1"></i>
+              </button>
+              <button type="submit" id="helperSubmitBtn" class="btn btn-civic px-4 d-none">
+                <i class="bi bi-check2-circle me-1"></i>Complete Registration
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Offer Help / Pledge Support -->
+  <div
+    class="modal fade"
+    id="offerHelpModal"
+    tabindex="-1"
+    aria-labelledby="offerHelpModalLabel"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow">
+        <div class="modal-header border-bottom">
+          <div>
+            <h5 class="modal-title fw-bold" id="offerHelpModalLabel">Offer Help on This Issue</h5>
+            <p class="small text-secondary mb-0">Connect directly with the neighborhood need.</p>
+          </div>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Close"
+          ></button>
+        </div>
+
+        <form id="offerHelpForm" novalidate>
+          <div class="modal-body p-4">
+            <input type="hidden" id="pledgeProblemId" />
+            <div class="alert alert-light border mb-3" id="pledgeProblemSummary"></div>
+
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <div class="wizard-steps flex-grow-1 me-2" id="pledgeStepNav">
+                <button type="button" class="wizard-step-btn active" data-wizard-step="0">
+                  <span class="wizard-step-num">1</span>
+                  <span>Your Contact</span>
+                </button>
+                <button type="button" class="wizard-step-btn" data-wizard-step="1">
+                  <span class="wizard-step-num">2</span>
+                  <span>Support Plan</span>
+                </button>
+              </div>
+              <span class="badge bg-success-subtle text-success-emphasis" id="pledgeWizardBadge">
+                Page 1 of 2
+              </span>
+            </div>
+            <div class="progress mb-3" style="height: 6px;">
+              <div
+                id="pledgeWizardProgress"
+                class="progress-bar bg-success"
+                role="progressbar"
+                style="width: 50%;"
+                aria-valuenow="50"
+                aria-valuemin="0"
+                aria-valuemax="100"
+              ></div>
+            </div>
+
+            <div
+              id="pledgeValidationSummary"
+              class="alert alert-danger d-none"
+              role="alert"
+              aria-live="polite"
+            ></div>
+
+            <!-- Pledge Page 1 -->
+            <div id="pledgePage1" class="wizard-page">
+              <div class="row g-3">
+                <div class="col-12">
+                  <label for="pledgeName" class="form-label fw-semibold">
+                    Your Name or Organization<span class="required-star">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="pledgeName"
+                    placeholder="e.g., BrightFuture Civil Volunteers"
+                    maxlength="80"
+                    required
+                  />
+                  <div class="invalid-feedback" id="pledgeNameError">
+                    Please enter your name or organization (at least 2 characters).
+                  </div>
+                </div>
+
+                <div class="col-12">
+                  <label for="pledgeEmail" class="form-label fw-semibold">
+                    Contact Email<span class="required-star">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    class="form-control"
+                    id="pledgeEmail"
+                    placeholder="you@example.org"
+                    required
+                  />
+                  <div class="invalid-feedback" id="pledgeEmailError">
+                    Please enter a valid email address.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pledge Page 2 -->
+            <div id="pledgePage2" class="wizard-page d-none">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="pledgeRole" class="form-label fw-semibold">
+                    Helping As<span class="required-star">*</span>
+                  </label>
+                  <select class="form-select" id="pledgeRole" required>
+                    <option value="">Select role...</option>
+                    <option value="Individual Volunteer">Individual Volunteer</option>
+                    <option value="Nonprofit / NGO">Nonprofit / NGO</option>
+                    <option value="Local Business">Local Business</option>
+                    <option value="Civic / Student Group">Civic / Student Group</option>
+                  </select>
+                  <div class="invalid-feedback" id="pledgeRoleError">
+                    Please select your role.
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="pledgeSupportType" class="form-label fw-semibold">
+                    Support Type<span class="required-star">*</span>
+                  </label>
+                  <select class="form-select" id="pledgeSupportType" required>
+                    <option value="">Select support...</option>
+                    <option value="Hands-on Volunteering">Hands-on Volunteering</option>
+                    <option value="Supplies & Equipment">Supplies &amp; Equipment</option>
+                    <option value="Financial Sponsorship">Financial Sponsorship</option>
+                    <option value="Technical / Advisory">Technical / Advisory</option>
+                  </select>
+                  <div class="invalid-feedback" id="pledgeSupportTypeError">
+                    Please choose a support type.
+                  </div>
+                </div>
+
+                <div class="col-12">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <label for="pledgeMessage" class="form-label fw-semibold mb-1">
+                      Action Plan / Message<span class="required-star">*</span>
+                    </label>
+                    <span class="char-counter" id="pledgeMessageCounter">0 / 400</span>
+                  </div>
+                  <textarea
+                    class="form-control"
+                    id="pledgeMessage"
+                    rows="3"
+                    maxlength="400"
+                    placeholder="Share when you're available and what specific repair, material, or help you can provide..."
+                    required
+                  ></textarea>
+                  <div class="invalid-feedback" id="pledgeMessageError">
+                    Please include a short action plan (at least 15 characters).
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-footer border-top justify-content-between">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+              Cancel
+            </button>
+            <div class="d-flex gap-2">
+              <button type="button" id="pledgePrevBtn" class="btn btn-outline-secondary d-none">
+                <i class="bi bi-arrow-left me-1"></i>Previous
+              </button>
+              <button type="button" id="pledgeNextBtn" class="btn btn-civic px-4">
+                Next Page<i class="bi bi-arrow-right ms-1"></i>
+              </button>
+              <button type="submit" id="pledgeSubmitBtn" class="btn btn-civic px-4 d-none">
+                <i class="bi bi-hand-thumbs-up me-1"></i>Submit Help Pledge
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Problem Details & Status Tracking -->
+  <div
+    class="modal fade"
+    id="problemDetailModal"
+    tabindex="-1"
+    aria-labelledby="detailTitle"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content rounded-4 border-0 shadow">
+        <div class="modal-header border-bottom">
+          <div>
+            <div id="detailBadges" class="d-flex flex-wrap gap-2 mb-1"></div>
+            <h5 class="modal-title fw-bold" id="detailTitle">Problem Details</h5>
+          </div>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Close"
+          ></button>
+        </div>
+
+        <div class="modal-body p-4">
+          <div class="small text-secondary mb-3" id="detailMeta"></div>
+          <p class="mb-4" id="detailDescription"></p>
+
+          <div class="p-3 rounded-3 bg-light border mb-4">
+            <div class="row g-2 align-items-center">
+              <div class="col-md-6 small" id="detailReporter"></div>
+              <div class="col-md-6">
+                <label for="detailStatusSelect" class="form-label small fw-semibold mb-1">
+                  Update Issue Status
+                </label>
+                <div class="input-group input-group-sm">
+                  <select class="form-select" id="detailStatusSelect">
+                    <option value="Open">Open</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Resolved">Resolved</option>
+                  </select>
+                  <button type="button" class="btn btn-civic" id="detailSaveStatusBtn">
+                    Save
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+            <h6 class="fw-bold mb-0">Pledged Helpers &amp; Organizations</h6>
+            <div class="d-flex gap-2">
+              <button type="button" class="btn btn-outline-secondary btn-sm" id="detailCopyLinkBtn">
+                <i class="bi bi-link-45deg me-1"></i>Copy Link
+              </button>
+              <button type="button" class="btn btn-outline-civic btn-sm" id="detailOfferHelpBtn">
+                <i class="bi bi-plus-circle me-1"></i>Offer Help
+              </button>
+            </div>
+          </div>
+          <div id="detailPledgesList" class="d-flex flex-column gap-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div
+      id="civicToast"
+      class="toast align-items-center border-0 shadow"
+      role="alert"
+      aria-live="assertive"
+      aria-atomic="true"
+    >
+      <div class="d-flex">
+        <div class="toast-body d-flex align-items-center gap-2">
+          <i id="civicToastIcon" class="bi bi-check-circle-fill text-success fs-5"></i>
+          <div>
+            <strong class="d-block" id="civicToastTitle">Success</strong>
+            <span class="small" id="civicToastBody">Action completed.</span>
+          </div>
+        </div>
+        <button
+          type="button"
+          class="btn-close me-2 m-auto"
+          data-bs-dismiss="toast"
+          aria-label="Close"
+        ></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    /**
+     * CivicBridge Form & Field Validation Utilities
+     * Provides pure validation functions and Bootstrap 5 DOM validation helpers.
+     */
+    (function (root, factory) {
+      if (typeof module === 'object' && module.exports) {
+        module.exports = factory();
+      } else {
+        root.CivicValidation = factory();
+      }
+    })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+      'use strict';
+
+      const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      const PHONE_CHARS_REGEX = /^[+\d\s().-]+$/;
+      const PERSON_NAME_REGEX = /^[A-Za-z\u00C0-\u024F\s'.-]+$/;
+
+      function ok() {
+        return { valid: true, message: '' };
+      }
+
+      function fail(message) {
+        return { valid: false, message: message };
+      }
+
+      function validatePersonName(value) {
+        const trimmed = String(value || '').trim();
+        if (!trimmed) {
+          return fail('Full name is required.');
+        }
+        if (trimmed.length < 3 || trimmed.length > 60) {
+          return fail('Name must be between 3 and 60 characters.');
+        }
+        if (!PERSON_NAME_REGEX.test(trimmed)) {
+          return fail('Name may only contain letters, spaces, hyphens, periods, or apostrophes.');
+        }
+        const letterCount = (trimmed.match(/[A-Za-z\u00C0-\u024F]/g) || []).length;
+        if (letterCount < 2) {
+          return fail('Please enter at least 2 letters for your name.');
+        }
+        return ok();
+      }
+
+      function validateEntityName(value, options) {
+        const opts = options || {};
+        const min = opts.min != null ? opts.min : 2;
+        const max = opts.max != null ? opts.max : 80;
+        const label = opts.label || 'Name';
+        const trimmed = String(value || '').trim();
+
+        if (!trimmed) {
+          return fail(label + ' is required.');
+        }
+        if (trimmed.length < min || trimmed.length > max) {
+          return fail(label + ' must be between ' + min + ' and ' + max + ' characters.');
+        }
+        return ok();
+      }
+
+      function validateEmail(value) {
+        const trimmed = String(value || '').trim();
+        if (!trimmed) {
+          return fail('Email address is required.');
+        }
+        if (!EMAIL_REGEX.test(trimmed)) {
+          return fail('Please enter a valid email address (e.g., name@example.org).');
+        }
+        return ok();
+      }
+
+      function validatePhone(value, options) {
+        const opts = options || {};
+        const required = Boolean(opts.required);
+        const trimmed = String(value || '').trim();
+
+        if (!trimmed) {
+          return required ? fail('Phone number is required.') : ok();
+        }
+        if (!PHONE_CHARS_REGEX.test(trimmed)) {
+          return fail('Phone number contains invalid characters.');
+        }
+        const digitsOnly = trimmed.replace(/\D/g, '');
+        if (digitsOnly.length < 10 || digitsOnly.length > 15) {
+          return fail('Phone number must contain 10 to 15 digits.');
+        }
+        return ok();
+      }
+
+      function validateTextLength(value, options) {
+        const opts = options || {};
+        const min = opts.min != null ? opts.min : 1;
+        const max = opts.max != null ? opts.max : 500;
+        const label = opts.label || 'This field';
+        const trimmed = String(value || '').trim();
+
+        if (!trimmed) {
+          return fail(label + ' is required.');
+        }
+        if (trimmed.length < min) {
+          return fail(
+            label +
+              ' must be at least ' +
+              min +
+              ' characters (currently ' +
+              trimmed.length +
+              ').'
+          );
+        }
+        if (trimmed.length > max) {
+          return fail(label + ' must be at most ' + max + ' characters.');
+        }
+        return ok();
+      }
+
+      function validateRequiredSelect(value, label) {
+        const trimmed = String(value || '').trim();
+        if (!trimmed) {
+          return fail('Please select a ' + (label || 'value') + '.');
+        }
+        return ok();
+      }
+
+      function validateUrl(value, options) {
+        const opts = options || {};
+        const required = Boolean(opts.required);
+        const trimmed = String(value || '').trim();
+
+        if (!trimmed) {
+          return required ? fail('Website URL is required.') : ok();
+        }
+
+        try {
+          const parsed = new URL(trimmed);
+          if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+            return fail('URL must start with http:// or https://.');
+          }
+          if (!parsed.hostname || (parsed.hostname.indexOf('.') === -1 && parsed.hostname !== 'localhost')) {
+            return fail('Please enter a valid domain name in the URL.');
+          }
+          return ok();
+        } catch (e) {
+          return fail('Please enter a valid URL starting with http:// or https://.');
+        }
+      }
+
+      function validateCheckbox(checked, message) {
+        if (!checked) {
+          return fail(message || 'Please check this box to continue.');
+        }
+        return ok();
+      }
+
+      // --- DOM Helpers ---
+
+      function applyFieldVisualState(element, errorElement, result) {
+        if (!element) {
+          return result.valid;
+        }
+        if (result.valid) {
+          element.classList.remove('is-invalid');
+          const isOptionalEmpty =
+            !element.required && element.type !== 'checkbox' && String(element.value || '').trim() === '';
+          if (isOptionalEmpty) {
+            element.classList.remove('is-valid');
+          } else {
+            element.classList.add('is-valid');
+          }
+          element.setAttribute('aria-invalid', 'false');
+        } else {
+          element.classList.remove('is-valid');
+          element.classList.add('is-invalid');
+          element.setAttribute('aria-invalid', 'true');
+          if (errorElement) {
+            errorElement.textContent = result.message;
+          }
+        }
+        return result.valid;
+      }
+
+      function validateFieldRule(rule) {
+        const el = rule.element;
+        if (!el) {
+          return ok();
+        }
+        const rawValue = el.type === 'checkbox' ? el.checked : el.value;
+        const result = rule.validator(rawValue);
+        applyFieldVisualState(el, rule.errorElement, result);
+        return result;
+      }
+
+      function validateFormRules(rules, summaryElement) {
+        const errors = [];
+        let firstInvalidEl = null;
+
+        rules.forEach(function (rule) {
+          const result = validateFieldRule(rule);
+          if (!result.valid) {
+            errors.push({ label: rule.label || 'Field', message: result.message });
+            if (!firstInvalidEl && rule.element) {
+              firstInvalidEl = rule.element;
+            }
+          }
+        });
+
+        if (summaryElement) {
+          if (errors.length > 0) {
+            summaryElement.classList.remove('d-none');
+            summaryElement.innerHTML = '';
+
+            const heading = document.createElement('div');
+            heading.className = 'fw-semibold mb-1';
+            heading.textContent =
+              'Please fix ' +
+              errors.length +
+              ' validation ' +
+              (errors.length === 1 ? 'issue' : 'issues') +
+              ' before submitting:';
+            summaryElement.appendChild(heading);
+
+            const list = document.createElement('ul');
+            list.className = 'mb-0 ps-3 small';
+            errors.forEach(function (err) {
+              const li = document.createElement('li');
+              li.textContent = err.label + ': ' + err.message;
+              list.appendChild(li);
+            });
+            summaryElement.appendChild(list);
+          } else {
+            summaryElement.classList.add('d-none');
+            summaryElement.innerHTML = '';
+          }
+        }
+
+        if (firstInvalidEl) {
+          firstInvalidEl.focus();
+        }
+
+        return errors.length === 0;
+      }
+
+      function attachLiveValidation(rules, summaryElement) {
+        rules.forEach(function (rule) {
+          const el = rule.element;
+          if (!el) return;
+
+          const eventName = el.tagName === 'SELECT' || el.type === 'checkbox' ? 'change' : 'input';
+
+          el.addEventListener('blur', function () {
+            el.dataset.touched = 'true';
+            validateFieldRule(rule);
+          });
+
+          el.addEventListener(eventName, function () {
+            if (
+              el.dataset.touched === 'true' ||
+              el.classList.contains('is-invalid') ||
+              el.classList.contains('is-valid')
+            ) {
+              validateFieldRule(rule);
+            }
+            if (summaryElement && !summaryElement.classList.contains('d-none')) {
+              const allValidNow = rules.every(function (r) {
+                const val = r.element.type === 'checkbox' ? r.element.checked : r.element.value;
+                return r.validator(val).valid;
+              });
+              if (allValidNow) {
+                summaryElement.classList.add('d-none');
+                summaryElement.innerHTML = '';
+              }
+            }
+          });
+        });
+      }
+
+      function clearFormValidation(formEl, summaryElement) {
+        if (formEl) {
+          const controls = formEl.querySelectorAll('.form-control, .form-select, .form-check-input');
+          controls.forEach(function (ctrl) {
+            ctrl.classList.remove('is-valid', 'is-invalid');
+            ctrl.removeAttribute('aria-invalid');
+            delete ctrl.dataset.touched;
+          });
+        }
+        if (summaryElement) {
+          summaryElement.classList.add('d-none');
+          summaryElement.innerHTML = '';
+        }
+      }
+
+      function bindCharCounter(inputEl, counterEl, maxLength) {
+        if (!inputEl || !counterEl) return function () {};
+
+        function update() {
+          const len = inputEl.value.length;
+          counterEl.textContent = len + ' / ' + maxLength;
+          if (len >= Math.floor(maxLength * 0.85)) {
+            counterEl.classList.add('limit-near');
+          } else {
+            counterEl.classList.remove('limit-near');
+          }
+        }
+
+        inputEl.addEventListener('input', update);
+        update();
+        return update;
+      }
+
+      function createPageWizard(config) {
+        const pages = config.pages || [];
+        let currentPage = 0;
+
+        function updateStepIndicators() {
+          if (config.pageBadgeEl) {
+            config.pageBadgeEl.textContent = 'Page ' + (currentPage + 1) + ' of ' + pages.length;
+          }
+          if (config.progressBarEl) {
+            const pct = Math.round(((currentPage + 1) / pages.length) * 100);
+            config.progressBarEl.style.width = pct + '%';
+            config.progressBarEl.setAttribute('aria-valuenow', String(pct));
+          }
+          if (config.stepNavEl) {
+            const stepBtns = config.stepNavEl.querySelectorAll('[data-wizard-step]');
+            stepBtns.forEach(function (btn) {
+              const idx = Number(btn.dataset.wizardStep);
+              const numSpan = btn.querySelector('.wizard-step-num');
+              btn.classList.remove('active', 'completed');
+              if (idx === currentPage) {
+                btn.classList.add('active');
+                if (numSpan) numSpan.textContent = String(idx + 1);
+              } else if (idx < currentPage) {
+                btn.classList.add('completed');
+                if (numSpan) numSpan.innerHTML = '<i class="bi bi-check-lg"></i>';
+              } else {
+                if (numSpan) numSpan.textContent = String(idx + 1);
+              }
+            });
+          }
+          if (config.prevBtn) {
+            config.prevBtn.classList.toggle('d-none', currentPage === 0);
+          }
+          if (config.nextBtn) {
+            config.nextBtn.classList.toggle('d-none', currentPage === pages.length - 1);
+          }
+          if (config.submitBtn) {
+            config.submitBtn.classList.toggle('d-none', currentPage !== pages.length - 1);
+          }
+        }
+
+        function goTo(index) {
+          if (index < 0 || index >= pages.length) return;
+          currentPage = index;
+          pages.forEach(function (page, idx) {
+            if (page.containerEl) {
+              page.containerEl.classList.toggle('d-none', idx !== currentPage);
+            }
+          });
+          if (config.summaryEl) {
+            config.summaryEl.classList.add('d-none');
+            config.summaryEl.innerHTML = '';
+          }
+          updateStepIndicators();
+          if (typeof config.onStepChange === 'function') {
+            config.onStepChange(currentPage, pages.length);
+          }
+        }
+
+        function validatePage(index) {
+          const page = pages[index];
+          if (!page) return true;
+          const valid = validateFormRules(page.rules || [], config.summaryEl);
+          if (!valid && typeof config.onInvalidPage === 'function') {
+            config.onInvalidPage(index);
+          }
+          return valid;
+        }
+
+        function next() {
+          if (currentPage >= pages.length - 1) return false;
+          if (!validatePage(currentPage)) return false;
+          goTo(currentPage + 1);
+          return true;
+        }
+
+        function prev() {
+          if (currentPage <= 0) return false;
+          goTo(currentPage - 1);
+          return true;
+        }
+
+        function validateAllPages() {
+          for (let i = 0; i < pages.length; i += 1) {
+            const pageValid = validateFormRules(pages[i].rules || []);
+            if (!pageValid) {
+              goTo(i);
+              validatePage(i);
+              return false;
+            }
+          }
+          return true;
+        }
+
+        function reset() {
+          if (config.formEl) {
+            config.formEl.reset();
+          }
+          clearFormValidation(config.formEl, config.summaryEl);
+          goTo(0);
+        }
+
+        if (config.nextBtn) {
+          config.nextBtn.addEventListener('click', next);
+        }
+        if (config.prevBtn) {
+          config.prevBtn.addEventListener('click', prev);
+        }
+        if (config.stepNavEl) {
+          config.stepNavEl.addEventListener('click', function (event) {
+            const btn = event.target.closest('[data-wizard-step]');
+            if (!btn) return;
+            const targetIdx = Number(btn.dataset.wizardStep);
+            if (Number.isNaN(targetIdx) || targetIdx === currentPage) return;
+
+            if (targetIdx < currentPage) {
+              goTo(targetIdx);
+              return;
+            }
+
+            // Validate every page sequentially up to targetIdx - 1
+            for (let i = currentPage; i < targetIdx; i += 1) {
+              if (!validatePage(i)) {
+                if (i !== currentPage) {
+                  goTo(i);
+                  validatePage(i);
+                }
+                return;
+              }
+            }
+            goTo(targetIdx);
+          });
+        }
+
+        goTo(0);
+
+        return {
+          goTo: goTo,
+          next: next,
+          prev: prev,
+          reset: reset,
+          validateCurrentPage: function () {
+            return validatePage(currentPage);
+          },
+          validateAllPages: validateAllPages,
+          isLastPage: function () {
+            return currentPage === pages.length - 1;
+          },
+          getCurrentPage: function () {
+            return currentPage;
+          }
+        };
+      }
+
+      return {
+        validatePersonName: validatePersonName,
+        validateEntityName: validateEntityName,
+        validateEmail: validateEmail,
+        validatePhone: validatePhone,
+        validateTextLength: validateTextLength,
+        validateRequiredSelect: validateRequiredSelect,
+        validateUrl: validateUrl,
+        validateCheckbox: validateCheckbox,
+        validateFieldRule: validateFieldRule,
+        validateFormRules: validateFormRules,
+        attachLiveValidation: attachLiveValidation,
+        clearFormValidation: clearFormValidation,
+        bindCharCounter: bindCharCounter,
+        createPageWizard: createPageWizard
+      };
+    });
+
+    /**
+     * CivicBridge Application Logic
+     * Manages community problem listings, helpers/organizations directory,
+     * pledges, status updates, filtering, deep links, localStorage persistence, and form submissions.
+     */
+    (function () {
+      'use strict';
+
+      const STORAGE_KEYS = {
+        PROBLEMS: 'civicbridge_problems_v2',
+        HELPERS: 'civicbridge_helpers_v2',
+        SESSION: 'civicbridge_session_v1'
+      };
+
+      const URGENCY_RANK = {
+        Critical: 4,
+        High: 3,
+        Medium: 2,
+        Low: 1
+      };
+
+      const CATEGORY_STYLES = {
+        'Roads & Transport': { bg: 'bg-secondary-subtle text-secondary-emphasis', icon: 'bi-cone-striped' },
+        'Water & Pipelines': { bg: 'bg-info-subtle text-info-emphasis', icon: 'bi-droplet-half' },
+        'Schools & Education': { bg: 'bg-primary-subtle text-primary-emphasis', icon: 'bi-mortarboard' },
+        'Power & Streetlights': { bg: 'bg-warning-subtle text-warning-emphasis', icon: 'bi-lightbulb' },
+        'Healthcare Facilities': { bg: 'bg-danger-subtle text-danger-emphasis', icon: 'bi-hospital' },
+        'Civic & Public Spaces': { bg: 'bg-success-subtle text-success-emphasis', icon: 'bi-building' }
+      };
+
+      const URGENCY_STYLES = {
+        Critical: { badge: 'text-bg-danger', dot: '#dc2626' },
+        High: { badge: 'text-bg-warning', dot: '#d97706' },
+        Medium: { badge: 'text-bg-info', dot: '#0284c7' },
+        Low: { badge: 'text-bg-light border text-secondary', dot: '#64748b' }
+      };
+
+      const STATUS_STYLES = {
+        Open: 'bg-danger-subtle text-danger-emphasis border border-danger-subtle',
+        'In Progress': 'bg-warning-subtle text-warning-emphasis border border-warning-subtle',
+        Resolved: 'bg-success-subtle text-success-emphasis border border-success-subtle'
+      };
+
+      function getSeedProblems() {
+        return [
+          {
+            id: 'prob-101',
+            title: 'Severe road damage & deep potholes on Main Market–Bus Stand Road',
+            category: 'Roads & Transport',
+            urgency: 'Critical',
+            status: 'Open',
+            location: 'Main Market Road to Bus Stand, Ward 3 (City Center)',
+            description:
+              'Heavy monsoon traffic and utility trenching have left deep potholes and broken asphalt along a 1.2 km stretch used daily by ambulances, school buses, and commuters. Needs road resurfacing crew, gravel aggregate, bitumen patching, and warning barriers.',
+            reporterName: 'Rajesh Sharma',
+            reporterEmail: 'rajesh.sharma@ward3civic.org',
+            reporterPhone: '+1 555 214 8832',
+            createdAt: '2026-12-12T09:15:00.000Z',
+            pledges: []
+          },
+          {
+            id: 'prob-102',
+            title: 'Broken drinking water pipeline & low supply in Sundarpur Village',
+            category: 'Water & Pipelines',
+            urgency: 'Critical',
+            status: 'In Progress',
+            location: 'East Hamlet Pipeline Junction, Sundarpur Village',
+            description:
+              'The main 4-inch galvanized drinking water pipeline has corroded and burst at two joints, causing clean water loss and mud contamination for 140 village households. Seeking plumbers, HDPE replacement pipes, joint valves, and water board coordination.',
+            reporterName: 'Lakshmi Devi',
+            reporterEmail: 'lakshmi@sundarpurgram.org',
+            reporterPhone: '+1 555 309 4410',
+            createdAt: '2026-12-11T16:40:00.000Z',
+            pledges: [
+              {
+                id: 'plg-1',
+                name: 'JalSetu Water Trust',
+                email: 'team@jalsetutrust.org',
+                role: 'Nonprofit / NGO',
+                supportType: 'Supplies & Equipment',
+                message: 'Supplying 120 meters of HDPE pipe, pressure couplings, and two water technicians this Saturday.',
+                createdAt: '2026-12-12T10:30:00.000Z'
+              }
+            ]
+          },
+          {
+            id: 'prob-103',
+            title: 'School water pipeline facility & roof reconstruction at Primary School',
+            category: 'Schools & Education',
+            urgency: 'High',
+            status: 'Open',
+            location: 'Government Primary School, Kaveri Nagar Village',
+            description:
+              'Over 210 village students lack a functional drinking water pipeline tap station, and two classroom concrete roofs leak heavily during rain. Requires water tank plumbing, filtered tap points, roof waterproofing, and boundary wall reconstruction.',
+            reporterName: 'Meena Kumari',
+            reporterEmail: 'mkumari@kaverischool.org',
+            reporterPhone: '+1 555 612 3390',
+            createdAt: '2026-12-10T11:05:00.000Z',
+            pledges: []
+          },
+          {
+            id: 'prob-104',
+            title: 'Collapsed stormwater culvert & drainage reconstruction in Sector 7',
+            category: 'Civic & Public Spaces',
+            urgency: 'High',
+            status: 'In Progress',
+            location: 'Station Road & Lowland Colony, City Sector 7',
+            description:
+              'A collapsed concrete culvert slab blocks the main roadside stormwater drain, flooding 35 homes and neighborhood shops during rainfall. Needs civil masonry volunteers, precast RCC drain slabs, and desilting support.',
+            reporterName: 'Anil Verma',
+            reporterEmail: 'anil.verma@sector7resident.org',
+            reporterPhone: '+1 555 881 1904',
+            createdAt: '2026-12-09T13:30:00.000Z',
+            pledges: [
+              {
+                id: 'plg-2',
+                name: 'BuildTogether Civil Guild',
+                email: 'projects@buildtogether.org',
+                role: 'Civic / Student Group',
+                supportType: 'Hands-on Volunteering',
+                message: 'Civil engineering team inspected the culvert and scheduled slab casting with 10 masons.',
+                createdAt: '2026-12-10T15:15:00.000Z'
+              }
+            ]
+          },
+          {
+            id: 'prob-105',
+            title: 'Damaged streetlights & uncovered feeder box at Rampur Highway Crossing',
+            category: 'Power & Streetlights',
+            urgency: 'High',
+            status: 'Open',
+            location: 'NH-14 Service Crossing, Rampur Village',
+            description:
+              'Eight streetlight poles along the village market road are non-functional and one electrical junction box has a broken cover, creating evening hazards for pedestrians and cyclists. Need certified electricians, LED fixtures, or solar streetlamp sponsors.',
+            reporterName: 'Suresh Patel',
+            reporterEmail: 'suresh.patel@rampurdev.org',
+            reporterPhone: '+1 555 442 7781',
+            createdAt: '2026-12-08T18:20:00.000Z',
+            pledges: []
+          },
+          {
+            id: 'prob-106',
+            title: 'Village Primary Health Sub-Center building & clean water tank repair',
+            category: 'Healthcare Facilities',
+            urgency: 'Medium',
+            status: 'Open',
+            location: 'Block Primary Health Sub-Center, Greenfield Ward',
+            description:
+              'Plaster is peeling inside the maternity checkup room, two clinic windows are broken, and the facility needs an overhead water storage tank and pipeline connection for sterile sanitation. Looking for builders, painters, and plumbing sponsors.',
+            reporterName: 'Dr. Farah Siddiqui',
+            reporterEmail: 'farah.s@greenfieldclinic.org',
+            reporterPhone: '+1 555 774 2098',
+            createdAt: '2026-12-07T10:15:00.000Z',
+            pledges: []
+          },
+          {
+            id: 'prob-107',
+            title: 'Village canal bridge approach erosion & broken pedestrian railing',
+            category: 'Roads & Transport',
+            urgency: 'Medium',
+            status: 'Open',
+            location: 'Nadiya Canal Footbridge, West Village Border',
+            description:
+              'Seasonal water runoff eroded soil beneath the concrete bridge approach ramp connecting village farms and students to the city highway, and 15 meters of steel guardrail is bent. Needs stone pitching, concrete fill, and welding repairs.',
+            reporterName: 'Harish Gowda',
+            reporterEmail: 'hgowda@westvillage.org',
+            reporterPhone: '',
+            createdAt: '2026-12-06T08:45:00.000Z',
+            pledges: []
+          },
+          {
+            id: 'prob-108',
+            title: 'Community library & youth vocational hall reconstruction',
+            category: 'Civic & Public Spaces',
+            urgency: 'Low',
+            status: 'Resolved',
+            location: 'Old Panchayat Bhavan, Ward 1',
+            description:
+              'Reconstructed damaged flooring, electrical wiring, ceiling fans, and study desks at the neighborhood community hall so village youth and city trainees have a clean, well-lit space for evening classes and civic meetings.',
+            reporterName: 'Samuel Okafor',
+            reporterEmail: 'sokafor@ward1council.org',
+            reporterPhone: '',
+            createdAt: '2026-11-28T10:00:00.000Z',
+            pledges: [
+              {
+                id: 'plg-3',
+                name: 'BuildTogether Civil Guild',
+                email: 'projects@buildtogether.org',
+                role: 'Civic / Student Group',
+                supportType: 'Hands-on Volunteering',
+                message: 'Completed floor tiling, safe rewiring, and donated 12 steel study benches.',
+                createdAt: '2026-12-02T16:30:00.000Z'
+              }
+            ]
+          }
+        ];
+      }
+
+      function getSeedHelpers() {
+        return [
+          {
+            id: 'hlp-201',
+            type: 'Organization',
+            name: 'BuildTogether Civil Guild',
+            email: 'projects@buildtogether.org',
+            phone: '+1 555 839 4050',
+            category: 'Roads & Transport',
+            location: 'City Wards & Surrounding Villages',
+            website: 'https://buildtogether.example.org',
+            bio: 'Civil engineers, masons, and volunteer builders assisting with road patching, culvert slabs, bridge approach repairs, and public building reconstruction.'
+          },
+          {
+            id: 'hlp-202',
+            type: 'Organization',
+            name: 'JalSetu Water Trust',
+            email: 'team@jalsetutrust.org',
+            phone: '+1 555 610 2234',
+            category: 'Water & Pipelines',
+            location: 'Rural Gram Panchayats & Suburbs',
+            website: 'https://jalsetu.example.org',
+            bio: 'Water-supply engineers and plumbers repairing leaking village drinking water pipelines, overhead tanks, and school tap stations.'
+          },
+          {
+            id: 'hlp-203',
+            type: 'Organization',
+            name: 'VidyaInfra Reconstruction Foundation',
+            email: 'support@vidyainfra.org',
+            phone: '+1 555 398 1122',
+            category: 'Schools & Education',
+            location: 'District Schools & Rural Blocks',
+            website: 'https://vidyainfra.example.org',
+            bio: 'Nonprofit mobilizing funding and contractors to rebuild classroom roofs, school sanitation blocks, boundary walls, and clean water facilities.'
+          },
+          {
+            id: 'hlp-204',
+            type: 'Organization',
+            name: 'SuryaGrid Civic Electricians',
+            email: 'outreach@suryagrid.org',
+            phone: '+1 555 724 9180',
+            category: 'Power & Streetlights',
+            location: 'Highway Crossings & Village Roads',
+            website: 'https://suryagrid.example.org',
+            bio: 'Licensed electrical crew and solar installers restoring broken streetlamps, safe junction boxes, and solar poles for rural roads.'
+          },
+          {
+            id: 'hlp-205',
+            type: 'Volunteer',
+            name: 'Arjun Deshmukh (Civil Engineer)',
+            email: 'arjun.civil@example.org',
+            phone: '+1 555 901 6678',
+            category: 'Civic & Public Spaces',
+            location: 'All Metro Wards & East Villages',
+            website: '',
+            bio: 'Structural and drainage engineer offering pro-bono site inspections, material estimates, and reconstruction supervision.'
+          },
+          {
+            id: 'hlp-206',
+            type: 'Volunteer',
+            name: 'Dr. Kavita Rao',
+            email: 'kavita.rao@example.org',
+            phone: '+1 555 519 8840',
+            category: 'Healthcare Facilities',
+            location: 'Greenfield Ward & Rural Sub-Centers',
+            website: '',
+            bio: 'Public health coordinator connecting local contractors and medical equipment donors to upgrade village and ward health centers.'
+          }
+        ];
+      }
+
+      // --- State Management ---
+
+      const state = {
+        problems: [],
+        helpers: [],
+        helperFilter: 'all',
+        activeDetailProblemId: null,
+        offerHelpWizard: null
+      };
+
+      function loadState() {
+        try {
+          const savedProblems = localStorage.getItem(STORAGE_KEYS.PROBLEMS);
+          const savedHelpers = localStorage.getItem(STORAGE_KEYS.HELPERS);
+          state.problems = savedProblems ? JSON.parse(savedProblems) : getSeedProblems();
+          state.helpers = savedHelpers ? JSON.parse(savedHelpers) : getSeedHelpers();
+          if (!Array.isArray(state.problems) || state.problems.length === 0) {
+            state.problems = getSeedProblems();
+          }
+          if (!Array.isArray(state.helpers) || state.helpers.length === 0) {
+            state.helpers = getSeedHelpers();
+          }
+        } catch (err) {
+          state.problems = getSeedProblems();
+          state.helpers = getSeedHelpers();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.PROBLEMS, JSON.stringify(state.problems));
+          localStorage.setItem(STORAGE_KEYS.HELPERS, JSON.stringify(state.helpers));
+        } catch (err) {
+          // Ignore storage quota errors in private browsing modes
+        }
+      }
+
+      // --- Utilities ---
+
+      function escapeHtml(value) {
+        return String(value || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatDate(isoString) {
+        const date = new Date(isoString);
+        if (Number.isNaN(date.getTime())) return 'Recently';
+        return date.toLocaleDateString(undefined, {
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric'
+        });
+      }
+
+      function showToast(title, message, isError) {
+        const toastEl = document.getElementById('civicToast');
+        const iconEl = document.getElementById('civicToastIcon');
+        const titleEl = document.getElementById('civicToastTitle');
+        const bodyEl = document.getElementById('civicToastBody');
+
+        if (!toastEl) return;
+
+        titleEl.textContent = title;
+        bodyEl.textContent = message;
+        iconEl.className = isError
+          ? 'bi bi-exclamation-triangle-fill text-danger fs-5'
+          : 'bi bi-check-circle-fill text-success fs-5';
+
+        const toastInstance = bootstrap.Toast.getOrCreateInstance(toastEl, { delay: 4000 });
+        toastInstance.show();
+      }
+
+      function copyTextWithFallback(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).then(
+            function () {
+              return true;
+            },
+            function () {
+              return fallbackCopy(text);
+            }
+          );
+        }
+        return Promise.resolve(fallbackCopy(text));
+      }
+
+      function fallbackCopy(text) {
+        try {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = text;
+          tempInput.setAttribute('readonly', '');
+          tempInput.style.position = 'fixed';
+          tempInput.style.opacity = '0';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          const copied = document.execCommand('copy');
+          document.body.removeChild(tempInput);
+          return copied;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      // --- Rendering ---
+
+      function renderStats() {
+        const totalProblems = state.problems.length;
+        const totalHelpers = state.helpers.length;
+        const inProgress = state.problems.filter(function (p) {
+          return p.status === 'In Progress';
+        }).length;
+        const resolved = state.problems.filter(function (p) {
+          return p.status === 'Resolved';
+        }).length;
+
+        document.getElementById('statTotalProblems').textContent = totalProblems;
+        document.getElementById('statTotalHelpers').textContent = totalHelpers;
+        document.getElementById('statInProgress').textContent = inProgress;
+        document.getElementById('statResolved').textContent = resolved;
+      }
+
+      function getFilteredProblems() {
+        const query = document.getElementById('filterSearch').value.trim().toLowerCase();
+        const category = document.getElementById('filterCategory').value;
+        const status = document.getElementById('filterStatus').value;
+        const urgency = document.getElementById('filterUrgency').value;
+        const sortBy = document.getElementById('filterSort').value;
+
+        const filtered = state.problems.filter(function (p) {
+          const matchesQuery =
+            !query ||
+            p.title.toLowerCase().indexOf(query) !== -1 ||
+            p.description.toLowerCase().indexOf(query) !== -1 ||
+            p.location.toLowerCase().indexOf(query) !== -1 ||
+            p.reporterName.toLowerCase().indexOf(query) !== -1;
+
+          const matchesCategory = category === 'all' || p.category === category;
+          const matchesStatus = status === 'all' || p.status === status;
+          const matchesUrgency = urgency === 'all' || p.urgency === urgency;
+
+          return matchesQuery && matchesCategory && matchesStatus && matchesUrgency;
+        });
+
+        filtered.sort(function (a, b) {
+          if (sortBy === 'urgent') {
+            const diff = (URGENCY_RANK[b.urgency] || 0) - (URGENCY_RANK[a.urgency] || 0);
+            if (diff !== 0) return diff;
+          } else if (sortBy === 'supported') {
+            const diff = (b.pledges ? b.pledges.length : 0) - (a.pledges ? a.pledges.length : 0);
+            if (diff !== 0) return diff;
+          }
+          return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+        });
+
+        return filtered;
+      }
+
+      function renderProblems() {
+        const grid = document.getElementById('problemsGrid');
+        const emptyState = document.getElementById('problemsEmptyState');
+        const countLabel = document.getElementById('problemsCountLabel');
+        const items = getFilteredProblems();
+
+        countLabel.textContent =
+          'Showing ' + items.length + ' of ' + state.problems.length + ' issues';
+
+        if (items.length === 0) {
+          grid.innerHTML = '';
+          emptyState.classList.remove('d-none');
+          return;
+        }
+
+        emptyState.classList.add('d-none');
+
+        grid.innerHTML = items
+          .map(function (problem) {
+            const catStyle = CATEGORY_STYLES[problem.category] || {
+              bg: 'bg-light text-dark',
+              icon: 'bi-tag'
+            };
+            const urgStyle = URGENCY_STYLES[problem.urgency] || {
+              badge: 'text-bg-secondary',
+              dot: '#64748b'
+            };
+            const statusClass = STATUS_STYLES[problem.status] || 'text-bg-light';
+            const pledgeCount = problem.pledges ? problem.pledges.length : 0;
+            const isResolved = problem.status === 'Resolved';
+
+            return (
+              '<div class="col">' +
+              '<article class="card h-100 bg-white problem-card">' +
+              '<div class="card-body d-flex flex-column p-4">' +
+              '<div class="d-flex justify-content-between align-items-start gap-2 mb-2">' +
+              '<span class="badge rounded-pill ' +
+              catStyle.bg +
+              '">' +
+              '<i class="bi ' +
+              catStyle.icon +
+              ' me-1"></i>' +
+              escapeHtml(problem.category) +
+              '</span>' +
+              '<span class="badge rounded-pill ' +
+              statusClass +
+              '">' +
+              escapeHtml(problem.status) +
+              '</span>' +
+              '</div>' +
+              '<h3 class="h5 fw-bold mb-2">' +
+              escapeHtml(problem.title) +
+              '</h3>' +
+              '<p class="text-secondary small line-clamp-3 mb-3">' +
+              escapeHtml(problem.description) +
+              '</p>' +
+              '<div class="mt-auto">' +
+              '<div class="d-flex flex-wrap align-items-center gap-2 small text-muted mb-2">' +
+              '<span><i class="bi bi-geo-alt-fill text-danger me-1"></i>' +
+              escapeHtml(problem.location) +
+              '</span>' +
+              '</div>' +
+              '<div class="d-flex justify-content-between align-items-center small mb-3 pt-2 border-top">' +
+              '<span class="badge ' +
+              urgStyle.badge +
+              '">' +
+              '<span class="urgency-dot" style="background-color: ' +
+              (problem.urgency === 'Low' ? urgStyle.dot : '#ffffff') +
+              '"></span>' +
+              escapeHtml(problem.urgency) +
+              ' Urgency</span>' +
+              '<span class="text-secondary fw-semibold">' +
+              '<i class="bi bi-people me-1 text-success"></i>' +
+              pledgeCount +
+              (pledgeCount === 1 ? ' helper pledged' : ' helpers pledged') +
+              '</span>' +
+              '</div>' +
+              '<div class="d-flex gap-2">' +
+              '<button type="button" class="btn btn-outline-secondary btn-sm flex-fill" data-action="view-problem" data-id="' +
+              escapeHtml(problem.id) +
+              '">' +
+              '<i class="bi bi-eye me-1"></i>Details' +
+              '</button>' +
+              '<button type="button" class="btn ' +
+              (isResolved ? 'btn-outline-success' : 'btn-civic') +
+              ' btn-sm flex-fill" data-action="offer-help" data-id="' +
+              escapeHtml(problem.id) +
+              '"' +
+              (isResolved ? ' disabled' : '') +
+              '>' +
+              '<i class="bi ' +
+              (isResolved ? 'bi-check-all' : 'bi-hand-thumbs-up') +
+              ' me-1"></i>' +
+              (isResolved ? 'Resolved' : 'Offer Help') +
+              '</button>' +
+              '</div>' +
+              '</div>' +
+              '</div>' +
+              '<div class="card-footer bg-transparent border-top-0 px-4 pb-3 pt-0 d-flex justify-content-between small text-muted">' +
+              '<span>By ' +
+              escapeHtml(problem.reporterName) +
+              '</span>' +
+              '<span>' +
+              escapeHtml(formatDate(problem.createdAt)) +
+              '</span>' +
+              '</div>' +
+              '</article>' +
+              '</div>'
+            );
+          })
+          .join('');
+      }
+
+      function renderHelpers() {
+        const grid = document.getElementById('helpersGrid');
+        const countLabel = document.getElementById('helpersCountLabel');
+
+        const filtered = state.helpers.filter(function (h) {
+          return state.helperFilter === 'all' || h.type === state.helperFilter;
+        });
+
+        countLabel.textContent =
+          filtered.length +
+          (filtered.length === 1 ? ' active helper / organization' : ' active helpers & organizations');
+
+        grid.innerHTML = filtered
+          .map(function (helper) {
+            const isOrg = helper.type === 'Organization';
+            const catStyle = CATEGORY_STYLES[helper.category] || {
+              bg: 'bg-light text-dark',
+              icon: 'bi-tag'
+            };
+
+            const websiteHtml = helper.website
+              ? '<a href="' +
+                escapeHtml(helper.website) +
+                '" target="_blank" rel="noopener noreferrer" class="small text-decoration-none">' +
+                '<i class="bi bi-box-arrow-up-right me-1"></i>Website</a>'
+              : '';
+
+            return (
+              '<div class="col">' +
+              '<article class="card h-100 bg-white helper-card">' +
+              '<div class="card-body d-flex flex-column p-4">' +
+              '<div class="d-flex justify-content-between align-items-start gap-2 mb-2">' +
+              '<span class="badge ' +
+              (isOrg ? 'bg-primary-subtle text-primary-emphasis' : 'bg-info-subtle text-info-emphasis') +
+              '">' +
+              '<i class="bi ' +
+              (isOrg ? 'bi-building' : 'bi-person-heart') +
+              ' me-1"></i>' +
+              escapeHtml(helper.type) +
+              '</span>' +
+              '<span class="badge rounded-pill ' +
+              catStyle.bg +
+              '">' +
+              escapeHtml(helper.category) +
+              '</span>' +
+              '</div>' +
+              '<h3 class="h5 fw-bold mb-1">' +
+              escapeHtml(helper.name) +
+              ' <i class="bi bi-patch-check-fill text-success small" title="Verified Profile"></i></h3>' +
+              '<div class="small text-muted mb-2">' +
+              '<i class="bi bi-geo-alt me-1"></i>' +
+              escapeHtml(helper.location) +
+              '</div>' +
+              '<p class="text-secondary small mb-3">' +
+              escapeHtml(helper.bio) +
+              '</p>' +
+              '<div class="mt-auto pt-2 border-top d-flex justify-content-between align-items-center small">' +
+              '<span class="text-muted text-truncate me-2"><i class="bi bi-envelope me-1"></i>' +
+              escapeHtml(helper.email) +
+              '</span>' +
+              websiteHtml +
+              '</div>' +
+              '</div>' +
+              '</article>' +
+              '</div>'
+            );
+          })
+          .join('');
+      }
+
+      function renderAll() {
+        renderStats();
+        renderProblems();
+        renderHelpers();
+      }
+
+      // --- Modal Helpers ---
+
+      function openOfferHelpModal(problemId) {
+        const problem = state.problems.find(function (p) {
+          return p.id === problemId;
+        });
+        if (!problem) return;
+
+        document.getElementById('pledgeProblemSummary').innerHTML =
+          '<div class="fw-semibold">' +
+          escapeHtml(problem.title) +
+          '</div>' +
+          '<div class="small text-secondary"><i class="bi bi-geo-alt me-1"></i>' +
+          escapeHtml(problem.location) +
+          ' &middot; ' +
+          escapeHtml(problem.category) +
+          '</div>';
+
+        if (state.offerHelpWizard) {
+          state.offerHelpWizard.reset();
+        } else {
+          const form = document.getElementById('offerHelpForm');
+          form.reset();
+          window.CivicValidation.clearFormValidation(form);
+        }
+        document.getElementById('pledgeProblemId').value = problem.id;
+        document.getElementById('pledgeMessageCounter').textContent = '0 / 400';
+
+        const session = getSavedSession();
+        if (session && session.email) {
+          document.getElementById('pledgeEmail').value = session.email;
+        }
+
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('offerHelpModal')).show();
+      }
+
+      function openProblemDetailModal(problemId) {
+        const problem = state.problems.find(function (p) {
+          return p.id === problemId;
+        });
+        if (!problem) return;
+
+        state.activeDetailProblemId = problem.id;
+
+        const catStyle = CATEGORY_STYLES[problem.category] || { bg: 'bg-light text-dark', icon: 'bi-tag' };
+        const urgStyle = URGENCY_STYLES[problem.urgency] || { badge: 'text-bg-secondary' };
+        const statusClass = STATUS_STYLES[problem.status] || 'text-bg-light';
+
+        document.getElementById('detailBadges').innerHTML =
+          '<span class="badge rounded-pill ' +
+          catStyle.bg +
+          '">' +
+          escapeHtml(problem.category) +
+          '</span>' +
+          '<span class="badge ' +
+          urgStyle.badge +
+          '">' +
+          escapeHtml(problem.urgency) +
+          ' Urgency</span>' +
+          '<span class="badge rounded-pill ' +
+          statusClass +
+          '">' +
+          escapeHtml(problem.status) +
+          '</span>';
+
+        document.getElementById('detailTitle').textContent = problem.title;
+        document.getElementById('detailMeta').innerHTML =
+          '<i class="bi bi-geo-alt-fill text-danger me-1"></i>' +
+          escapeHtml(problem.location) +
+          ' &bull; Reported ' +
+          escapeHtml(formatDate(problem.createdAt));
+        document.getElementById('detailDescription').textContent = problem.description;
+
+        const phonePart = problem.reporterPhone
+          ? ' &middot; <i class="bi bi-telephone ms-1 me-1"></i>' + escapeHtml(problem.reporterPhone)
+          : '';
+        document.getElementById('detailReporter').innerHTML =
+          '<div><strong>Reported by:</strong> ' +
+          escapeHtml(problem.reporterName) +
+          '</div>' +
+          '<div class="text-muted"><i class="bi bi-envelope me-1"></i>' +
+          escapeHtml(problem.reporterEmail) +
+          phonePart +
+          '</div>';
+
+        document.getElementById('detailStatusSelect').value = problem.status;
+
+        const offerBtn = document.getElementById('detailOfferHelpBtn');
+        offerBtn.disabled = problem.status === 'Resolved';
+        offerBtn.innerHTML =
+          problem.status === 'Resolved'
+            ? '<i class="bi bi-check-all me-1"></i>Issue Resolved'
+            : '<i class="bi bi-plus-circle me-1"></i>Offer Help';
+
+        const pledgesList = document.getElementById('detailPledgesList');
+        const pledges = problem.pledges || [];
+        if (pledges.length === 0) {
+          pledgesList.innerHTML =
+            '<div class="p-3 text-center small text-secondary bg-light rounded-3 border">' +
+            'No helpers have pledged yet. Be the first person or organization to step in!' +
+            '</div>';
+        } else {
+          pledgesList.innerHTML = pledges
+            .map(function (plg) {
+              return (
+                '<div class="pledge-item p-3">' +
+                '<div class="d-flex justify-content-between align-items-start gap-2 mb-1">' +
+                '<div><strong>' +
+                escapeHtml(plg.name) +
+                '</strong> <span class="badge bg-white text-dark border ms-1">' +
+                escapeHtml(plg.role) +
+                '</span></div>' +
+                '<span class="badge bg-success-subtle text-success-emphasis">' +
+                escapeHtml(plg.supportType) +
+                '</span>' +
+                '</div>' +
+                '<p class="small mb-1">' +
+                escapeHtml(plg.message) +
+                '</p>' +
+                '<div class="small text-muted">' +
+                '<i class="bi bi-envelope me-1"></i>' +
+                escapeHtml(plg.email) +
+                ' &middot; ' +
+                escapeHtml(formatDate(plg.createdAt)) +
+                '</div>' +
+                '</div>'
+              );
+            })
+            .join('');
+        }
+
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('problemDetailModal')).show();
+      }
+
+      function openProblemFromHash() {
+        const hash = window.location.hash || '';
+        if (hash.indexOf('#problem=') === 0) {
+          const id = decodeURIComponent(hash.slice('#problem='.length));
+          if (id) {
+            openProblemDetailModal(id);
+          }
+        }
+      }
+
+      // --- Form & Event Initialization ---
+
+      function initForms() {
+        const V = window.CivicValidation;
+
+        // 1. Report Problem 3-Page Validated Wizard
+        const reportForm = document.getElementById('reportProblemForm');
+        const summaryEl = document.getElementById('problemValidationSummary');
+
+        const updateTitleCounter = V.bindCharCounter(
+          document.getElementById('problemTitle'),
+          document.getElementById('problemTitleCounter'),
+          100
+        );
+        const updateDescCounter = V.bindCharCounter(
+          document.getElementById('problemDescription'),
+          document.getElementById('problemDescriptionCounter'),
+          600
+        );
+
+        const problemPage1Rules = [
+          {
+            label: 'Full Name',
+            element: document.getElementById('reporterName'),
+            errorElement: document.getElementById('reporterNameError'),
+            validator: V.validatePersonName
+          },
+          {
+            label: 'Email Address',
+            element: document.getElementById('reporterEmail'),
+            errorElement: document.getElementById('reporterEmailError'),
+            validator: V.validateEmail
+          },
+          {
+            label: 'Phone Number',
+            element: document.getElementById('reporterPhone'),
+            errorElement: document.getElementById('reporterPhoneError'),
+            validator: function (val) {
+              return V.validatePhone(val, { required: false });
+            }
+          },
+          {
+            label: 'Village / City Location',
+            element: document.getElementById('problemLocation'),
+            errorElement: document.getElementById('problemLocationError'),
+            validator: function (val) {
+              return V.validateTextLength(val, { min: 3, max: 80, label: 'Location' });
+            }
+          }
+        ];
+
+        const problemPage2Rules = [
+          {
+            label: 'Problem Title',
+            element: document.getElementById('problemTitle'),
+            errorElement: document.getElementById('problemTitleError'),
+            validator: function (val) {
+              return V.validateTextLength(val, { min: 8, max: 100, label: 'Problem title' });
+            }
+          },
+          {
+            label: 'Category',
+            element: document.getElementById('problemCategory'),
+            errorElement: document.getElementById('problemCategoryError'),
+            validator: function (val) {
+              return V.validateRequiredSelect(val, 'category');
+            }
+          },
+          {
+            label: 'Urgency Level',
+            element: document.getElementById('problemUrgency'),
+            errorElement: document.getElementById('problemUrgencyError'),
+            validator: function (val) {
+              return V.validateRequiredSelect(val, 'urgency level');
+            }
+          }
+        ];
+
+        const problemPage3Rules = [
+          {
+            label: 'Detailed Description',
+            element: document.getElementById('problemDescription'),
+            errorElement: document.getElementById('problemDescriptionError'),
+            validator: function (val) {
+              return V.validateTextLength(val, { min: 25, max: 600, label: 'Description' });
+            }
+          },
+          {
+            label: 'Accuracy Confirmation',
+            element: document.getElementById('problemTerms'),
+            errorElement: document.getElementById('problemTermsError'),
+            validator: function (checked) {
+              return V.validateCheckbox(checked, 'You must confirm accuracy before submitting.');
+            }
+          }
+        ];
+
+        V.attachLiveValidation(problemPage1Rules, summaryEl);
+        V.attachLiveValidation(problemPage2Rules, summaryEl);
+        V.attachLiveValidation(problemPage3Rules, summaryEl);
+
+        function renderReportReviewSummary() {
+          const box = document.getElementById('reportReviewSummary');
+          if (!box) return;
+          const name = document.getElementById('reporterName').value.trim();
+          const email = document.getElementById('reporterEmail').value.trim();
+          const phone = document.getElementById('reporterPhone').value.trim();
+          const location = document.getElementById('problemLocation').value.trim();
+          const title = document.getElementById('problemTitle').value.trim();
+          const category = document.getElementById('problemCategory').value;
+          const urgency = document.getElementById('problemUrgency').value;
+
+          box.innerHTML =
+            '<div class="small fw-bold text-success-emphasis mb-2">' +
+            '<i class="bi bi-clipboard-check me-1"></i>Review Before Submitting (Pages 1 &amp; 2 Verified)</div>' +
+            '<div class="row g-2 small">' +
+            '<div class="col-md-6"><strong>Reporter:</strong> ' +
+            escapeHtml(name) +
+            ' (' +
+            escapeHtml(email) +
+            ')' +
+            (phone ? ' &middot; ' + escapeHtml(phone) : '') +
+            '</div>' +
+            '<div class="col-md-6"><strong>Location:</strong> ' +
+            escapeHtml(location) +
+            '</div>' +
+            '<div class="col-md-6"><strong>Issue Title:</strong> ' +
+            escapeHtml(title) +
+            '</div>' +
+            '<div class="col-md-6"><strong>Category &amp; Urgency:</strong> ' +
+            escapeHtml(category) +
+            ' &bull; ' +
+            escapeHtml(urgency) +
+            '</div>' +
+            '</div>';
+        }
+
+        const reportWizard = V.createPageWizard({
+          formEl: reportForm,
+          summaryEl: summaryEl,
+          progressBarEl: document.getElementById('reportWizardProgress'),
+          pageBadgeEl: document.getElementById('reportWizardBadge'),
+          stepNavEl: document.getElementById('reportStepNav'),
+          prevBtn: document.getElementById('reportPrevBtn'),
+          nextBtn: document.getElementById('reportNextBtn'),
+          submitBtn: document.getElementById('reportSubmitBtn'),
+          pages: [
+            { containerEl: document.getElementById('reportPage1'), rules: problemPage1Rules },
+            { containerEl: document.getElementById('reportPage2'), rules: problemPage2Rules },
+            { containerEl: document.getElementById('reportPage3'), rules: problemPage3Rules }
+          ],
+          onStepChange: function (pageIdx) {
+            if (pageIdx === 2) {
+              renderReportReviewSummary();
+            }
+          },
+          onInvalidPage: function (pageIdx) {
+            showToast(
+              'Page ' + (pageIdx + 1) + ' Incomplete',
+              'Please fix the highlighted fields on Page ' + (pageIdx + 1) + ' before continuing.',
+              true
+            );
+          }
+        });
+
+        reportForm.addEventListener('submit', function (event) {
+          event.preventDefault();
+          if (!reportWizard.isLastPage()) {
+            reportWizard.next();
+            return;
+          }
+          if (!reportWizard.validateAllPages()) {
+            return;
+          }
+
+          const newProblem = {
+            id: 'prob-' + Date.now(),
+            title: document.getElementById('problemTitle').value.trim(),
+            category: document.getElementById('problemCategory').value,
+            urgency: document.getElementById('problemUrgency').value,
+            status: 'Open',
+            location: document.getElementById('problemLocation').value.trim(),
+            description: document.getElementById('problemDescription').value.trim(),
+            reporterName: document.getElementById('reporterName').value.trim(),
+            reporterEmail: document.getElementById('reporterEmail').value.trim(),
+            reporterPhone: document.getElementById('reporterPhone').value.trim(),
+            createdAt: new Date().toISOString(),
+            pledges: []
+          };
+
+          state.problems.unshift(newProblem);
+          saveState();
+          renderAll();
+
+          reportWizard.reset();
+          updateTitleCounter();
+          updateDescCounter();
+
+          showToast(
+            'Problem Reported',
+            'Your community issue is now live on the CivicBridge board.'
+          );
+
+          document.getElementById('problems-section').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        document.getElementById('resetProblemFormBtn').addEventListener('click', function () {
+          reportWizard.reset();
+          updateTitleCounter();
+          updateDescCounter();
+        });
+
+        // 2. Register Helper / Organization 2-Page Validated Wizard
+        const helperForm = document.getElementById('registerHelperForm');
+        const helperSummaryEl = document.getElementById('helperValidationSummary');
+        const updateBioCounter = V.bindCharCounter(
+          document.getElementById('helperBio'),
+          document.getElementById('helperBioCounter'),
+          400
+        );
+
+        const helperPage1Rules = [
+          {
+            label: 'Name / Organization',
+            element: document.getElementById('helperName'),
+            errorElement: document.getElementById('helperNameError'),
+            validator: function (val) {
+              return V.validateEntityName(val, { min: 2, max: 80, label: 'Name' });
+            }
+          },
+          {
+            label: 'Contact Email',
+            element: document.getElementById('helperEmail'),
+            errorElement: document.getElementById('helperEmailError'),
+            validator: V.validateEmail
+          },
+          {
+            label: 'Contact Phone',
+            element: document.getElementById('helperPhone'),
+            errorElement: document.getElementById('helperPhoneError'),
+            validator: function (val) {
+              return V.validatePhone(val, { required: true });
+            }
+          }
+        ];
+
+        const helperPage2Rules = [
+          {
+            label: 'Expertise Area',
+            element: document.getElementById('helperCategory'),
+            errorElement: document.getElementById('helperCategoryError'),
+            validator: function (val) {
+              return V.validateRequiredSelect(val, 'primary expertise area');
+            }
+          },
+          {
+            label: 'Service Area',
+            element: document.getElementById('helperLocation'),
+            errorElement: document.getElementById('helperLocationError'),
+            validator: function (val) {
+              return V.validateTextLength(val, { min: 2, max: 80, label: 'Service area' });
+            }
+          },
+          {
+            label: 'Website URL',
+            element: document.getElementById('helperWebsite'),
+            errorElement: document.getElementById('helperWebsiteError'),
+            validator: function (val) {
+              return V.validateUrl(val, { required: false });
+            }
+          },
+          {
+            label: 'Capabilities & Availability',
+            element: document.getElementById('helperBio'),
+            errorElement: document.getElementById('helperBioError'),
+            validator: function (val) {
+              return V.validateTextLength(val, { min: 15, max: 400, label: 'Capabilities' });
+            }
+          },
+          {
+            label: 'Directory Consent',
+            element: document.getElementById('helperConsent'),
+            errorElement: document.getElementById('helperConsentError'),
+            validator: function (checked) {
+              return V.validateCheckbox(checked, 'Please agree to the directory listing terms.');
+            }
+          }
+        ];
+
+        V.attachLiveValidation(helperPage1Rules, helperSummaryEl);
+        V.attachLiveValidation(helperPage2Rules, helperSummaryEl);
+
+        const helperWizard = V.createPageWizard({
+          formEl: helperForm,
+          summaryEl: helperSummaryEl,
+          progressBarEl: document.getElementById('helperWizardProgress'),
+          pageBadgeEl: document.getElementById('helperWizardBadge'),
+          stepNavEl: document.getElementById('helperStepNav'),
+          prevBtn: document.getElementById('helperPrevBtn'),
+          nextBtn: document.getElementById('helperNextBtn'),
+          submitBtn: document.getElementById('helperSubmitBtn'),
+          pages: [
+            { containerEl: document.getElementById('helperPage1'), rules: helperPage1Rules },
+            { containerEl: document.getElementById('helperPage2'), rules: helperPage2Rules }
+          ]
+        });
+
+        helperForm.addEventListener('submit', function (event) {
+          event.preventDefault();
+          if (!helperWizard.isLastPage()) {
+            helperWizard.next();
+            return;
+          }
+          if (!helperWizard.validateAllPages()) {
+            return;
+          }
+
+          const checkedType = document.querySelector('input[name="helperType"]:checked');
+          const selectedType = checkedType ? checkedType.value : 'Organization';
+
+          const newHelper = {
+            id: 'hlp-' + Date.now(),
+            type: selectedType,
+            name: document.getElementById('helperName').value.trim(),
+            email: document.getElementById('helperEmail').value.trim(),
+            phone: document.getElementById('helperPhone').value.trim(),
+            category: document.getElementById('helperCategory').value,
+            location: document.getElementById('helperLocation').value.trim(),
+            website: document.getElementById('helperWebsite').value.trim(),
+            bio: document.getElementById('helperBio').value.trim()
+          };
+
+          state.helpers.unshift(newHelper);
+          saveState();
+          renderAll();
+
+          helperWizard.reset();
+          updateBioCounter();
+
+          bootstrap.Modal.getOrCreateInstance(document.getElementById('registerHelperModal')).hide();
+          showToast(
+            'Welcome to CivicBridge',
+            newHelper.name + ' has been added to the Active Helpers Directory.'
+          );
+        });
+
+        // 3. Offer Help / Pledge 2-Page Validated Wizard
+        const offerHelpForm = document.getElementById('offerHelpForm');
+        const pledgeSummaryEl = document.getElementById('pledgeValidationSummary');
+        V.bindCharCounter(
+          document.getElementById('pledgeMessage'),
+          document.getElementById('pledgeMessageCounter'),
+          400
+        );
+
+        const pledgePage1Rules = [
+          {
+            label: 'Name or Organization',
+            element: document.getElementById('pledgeName'),
+            errorElement: document.getElementById('pledgeNameError'),
+            validator: function (val) {
+              return V.validateEntityName(val, { min: 2, max: 80, label: 'Name' });
+            }
+          },
+          {
+            label: 'Contact Email',
+            element: document.getElementById('pledgeEmail'),
+            errorElement: document.getElementById('pledgeEmailError'),
+            validator: V.validateEmail
+          }
+        ];
+
+        const pledgePage2Rules = [
+          {
+            label: 'Role',
+            element: document.getElementById('pledgeRole'),
+            errorElement: document.getElementById('pledgeRoleError'),
+            validator: function (val) {
+              return V.validateRequiredSelect(val, 'role');
+            }
+          },
+          {
+            label: 'Support Type',
+            element: document.getElementById('pledgeSupportType'),
+            errorElement: document.getElementById('pledgeSupportTypeError'),
+            validator: function (val) {
+              return V.validateRequiredSelect(val, 'support type');
+            }
+          },
+          {
+            label: 'Action Plan',
+            element: document.getElementById('pledgeMessage'),
+            errorElement: document.getElementById('pledgeMessageError'),
+            validator: function (val) {
+              return V.validateTextLength(val, { min: 15, max: 400, label: 'Action plan' });
+            }
+          }
+        ];
+
+        V.attachLiveValidation(pledgePage1Rules, pledgeSummaryEl);
+        V.attachLiveValidation(pledgePage2Rules, pledgeSummaryEl);
+
+        state.offerHelpWizard = V.createPageWizard({
+          formEl: offerHelpForm,
+          summaryEl: pledgeSummaryEl,
+          progressBarEl: document.getElementById('pledgeWizardProgress'),
+          pageBadgeEl: document.getElementById('pledgeWizardBadge'),
+          stepNavEl: document.getElementById('pledgeStepNav'),
+          prevBtn: document.getElementById('pledgePrevBtn'),
+          nextBtn: document.getElementById('pledgeNextBtn'),
+          submitBtn: document.getElementById('pledgeSubmitBtn'),
+          pages: [
+            { containerEl: document.getElementById('pledgePage1'), rules: pledgePage1Rules },
+            { containerEl: document.getElementById('pledgePage2'), rules: pledgePage2Rules }
+          ]
+        });
+
+        offerHelpForm.addEventListener('submit', function (event) {
+          event.preventDefault();
+          if (!state.offerHelpWizard.isLastPage()) {
+            state.offerHelpWizard.next();
+            return;
+          }
+          if (!state.offerHelpWizard.validateAllPages()) {
+            return;
+          }
+
+          const targetId = document.getElementById('pledgeProblemId').value;
+          const problem = state.problems.find(function (p) {
+            return p.id === targetId;
+          });
+          if (!problem) return;
+
+          const newPledge = {
+            id: 'plg-' + Date.now(),
+            name: document.getElementById('pledgeName').value.trim(),
+            email: document.getElementById('pledgeEmail').value.trim(),
+            role: document.getElementById('pledgeRole').value,
+            supportType: document.getElementById('pledgeSupportType').value,
+            message: document.getElementById('pledgeMessage').value.trim(),
+            createdAt: new Date().toISOString()
+          };
+
+          problem.pledges = problem.pledges || [];
+          problem.pledges.unshift(newPledge);
+          if (problem.status === 'Open') {
+            problem.status = 'In Progress';
+          }
+
+          saveState();
+          renderAll();
+
+          bootstrap.Modal.getOrCreateInstance(document.getElementById('offerHelpModal')).hide();
+          showToast(
+            'Help Pledged!',
+            'Thank you, ' + newPledge.name + '. Your support has been connected to this issue.'
+          );
+        });
+      }
+
+      function getSavedSession() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.SESSION);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          return parsed && parsed.email ? parsed : null;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function syncSessionUI() {
+        const session = getSavedSession();
+        const signInBtn = document.getElementById('navSignInBtn');
+        const userSessionEl = document.getElementById('navUserSession');
+        const userEmailEl = document.getElementById('navUserEmail');
+
+        if (!signInBtn || !userSessionEl || !userEmailEl) return;
+
+        if (session) {
+          signInBtn.classList.add('d-none');
+          userSessionEl.classList.remove('d-none');
+          userSessionEl.classList.add('d-flex');
+          userEmailEl.textContent = session.email;
+
+          ['reporterEmail', 'helperEmail', 'pledgeEmail'].forEach(function (fieldId) {
+            const input = document.getElementById(fieldId);
+            if (input && !input.value.trim()) {
+              input.value = session.email;
+            }
+          });
+        } else {
+          signInBtn.classList.remove('d-none');
+          userSessionEl.classList.add('d-none');
+          userSessionEl.classList.remove('d-flex');
+          userEmailEl.textContent = '';
+        }
+      }
+
+      function initInteractions() {
+        const signOutBtn = document.getElementById('navSignOutBtn');
+        if (signOutBtn) {
+          signOutBtn.addEventListener('click', function () {
+            try {
+              localStorage.removeItem(STORAGE_KEYS.SESSION);
+            } catch (err) {
+              // Ignore storage errors
+            }
+            syncSessionUI();
+            showToast('Signed Out', 'You have signed out of CivicBridge.');
+          });
+        }
+        // Problem Filters
+        ['filterSearch', 'filterCategory', 'filterStatus', 'filterUrgency', 'filterSort'].forEach(
+          function (id) {
+            const el = document.getElementById(id);
+            const evt = id === 'filterSearch' ? 'input' : 'change';
+            el.addEventListener(evt, renderProblems);
+          }
+        );
+
+        function resetProblemFilters() {
+          document.getElementById('filterSearch').value = '';
+          document.getElementById('filterCategory').value = 'all';
+          document.getElementById('filterStatus').value = 'all';
+          document.getElementById('filterUrgency').value = 'all';
+          document.getElementById('filterSort').value = 'newest';
+          renderProblems();
+        }
+
+        document.getElementById('clearFiltersBtn').addEventListener('click', resetProblemFilters);
+        document.getElementById('resetFiltersEmptyBtn').addEventListener('click', resetProblemFilters);
+
+        // Event delegation on Problems Grid
+        document.getElementById('problemsGrid').addEventListener('click', function (event) {
+          const btn = event.target.closest('button[data-action]');
+          if (!btn) return;
+          const action = btn.dataset.action;
+          const id = btn.dataset.id;
+
+          if (action === 'view-problem') {
+            openProblemDetailModal(id);
+          } else if (action === 'offer-help') {
+            openOfferHelpModal(id);
+          }
+        });
+
+        // Helper Filter Pills
+        document.querySelectorAll('[data-helper-filter]').forEach(function (pill) {
+          pill.addEventListener('click', function () {
+            document.querySelectorAll('[data-helper-filter]').forEach(function (btn) {
+              btn.classList.remove('active');
+            });
+            pill.classList.add('active');
+            state.helperFilter = pill.dataset.helperFilter;
+            renderHelpers();
+          });
+        });
+
+        // Problem Detail Modal Actions
+        document.getElementById('detailSaveStatusBtn').addEventListener('click', function () {
+          const problem = state.problems.find(function (p) {
+            return p.id === state.activeDetailProblemId;
+          });
+          if (!problem) return;
+
+          const nextStatus = document.getElementById('detailStatusSelect').value;
+          problem.status = nextStatus;
+          saveState();
+          renderAll();
+          openProblemDetailModal(problem.id);
+          showToast('Status Updated', 'Issue status changed to "' + nextStatus + '".');
+        });
+
+        document.getElementById('detailCopyLinkBtn').addEventListener('click', function () {
+          const id = state.activeDetailProblemId;
+          if (!id) return;
+          const hashPart = '#problem=' + encodeURIComponent(id);
+          window.location.hash = hashPart;
+          const shareUrl = window.location.href.split('#')[0] + hashPart;
+
+          copyTextWithFallback(shareUrl).then(function (copied) {
+            showToast(
+              copied ? 'Issue Link Copied' : 'Issue Link Ready',
+              copied
+                ? 'Shareable link copied to clipboard.'
+                : 'Address bar updated with direct issue link.'
+            );
+          });
+        });
+
+        document.getElementById('detailOfferHelpBtn').addEventListener('click', function () {
+          const targetId = state.activeDetailProblemId;
+          if (!targetId) return;
+          const detailModalEl = document.getElementById('problemDetailModal');
+          detailModalEl.addEventListener(
+            'hidden.bs.modal',
+            function () {
+              openOfferHelpModal(targetId);
+            },
+            { once: true }
+          );
+          bootstrap.Modal.getOrCreateInstance(detailModalEl).hide();
+        });
+
+        // Reset Demo Data
+        document.getElementById('resetDemoDataBtn').addEventListener('click', function () {
+          state.problems = getSeedProblems();
+          state.helpers = getSeedHelpers();
+          saveState();
+          resetProblemFilters();
+          renderAll();
+          showToast('Demo Data Restored', 'Sample community problems and helpers have been reset.');
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        loadState();
+        renderAll();
+        initForms();
+        initInteractions();
+        syncSessionUI();
+        openProblemFromHash();
+      });
+
+      window.addEventListener('hashchange', openProblemFromHash);
+    })();
+  </script>
+</body>
+</html>
